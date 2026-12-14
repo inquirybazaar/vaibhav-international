@@ -6,7 +6,7 @@ import CTA from "@/components/CTA";
 export const metadata = {
   title: "Our Products",
   description:
-    "Rutile titanium dioxide, thermoplastic road marking paint, glass beads, hydrocarbon resins, stearates, starch, industrial chemicals and road marking machines from Guruji Colours Enterprises.",
+    "Rutile titanium dioxide, thermoplastic road marking paint, glass beads, hydrocarbon resins, stearates, starch, industrial chemicals and road marking machines from Vaibhav International.",
 };
 
 export default function ProductsPage() {

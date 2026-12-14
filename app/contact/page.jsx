@@ -18,7 +18,7 @@ import LocationMap from "@/components/LocationMap";
 export const metadata = {
   title: "Contact Us",
   description:
-    "Get a quote from Guruji Colours Enterprises for titanium dioxide, road marking materials, resins, stearates and more. Call, WhatsApp or email our New Delhi team.",
+    "Get a quote from Vaibhav International for titanium dioxide, road marking materials, resins, stearates and more. Call, WhatsApp or email our New Delhi team.",
 };
 
 const heroFeatures = [

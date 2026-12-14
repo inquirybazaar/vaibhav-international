@@ -13,7 +13,7 @@ import Reveal from "@/components/ui/Reveal";
 const faqs = [
   {
     q: "Where can I buy titanium dioxide in India?",
-    a: "You can buy titanium dioxide from Guruji Colours Enterprises, a trusted supplier based in New Delhi. We supply both rutile and anatase grades and deliver across India.",
+    a: "You can buy titanium dioxide from Vaibhav International, a trusted supplier based in New Delhi. We supply both rutile and anatase grades and deliver across India.",
     img: "/images/hero_1.webp",
   },
   {
@@ -28,7 +28,7 @@ const faqs = [
   },
   // {
   //   q: "Is Guruji Colours a titanium dioxide supplier or a manufacturer?",
-  //   a: "Guruji Colours Enterprises is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
+  //   a: "Vaibhav International is a specialised supplier and distributor of titanium dioxide and other industrial raw materials. We are not a manufacturer.",
   //   img: "/images/fp.webp",
   // },
   // {

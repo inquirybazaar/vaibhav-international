@@ -25,13 +25,13 @@ const lora = Lora({
 export const metadata = {
   metadataBase: new URL(company.website),
   title: {
-    default: "Guruji Colours Enterprises | Titanium Dioxide, Resins, Stearates & Road Marking Materials",
-    template: "%s | Guruji Colours Enterprises",
+    default: "Vaibhav International | Titanium Dioxide, Resins, Stearates & Road Marking Materials",
+    template: "%s | Vaibhav International",
   },
   description:
-    "Guruji Colours Enterprises – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
+    "Vaibhav International – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
   openGraph: {
-    siteName: "Guruji Colours Enterprises",
+    siteName: "Vaibhav International",
     type: "website",
   },
 };

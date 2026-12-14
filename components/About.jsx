@@ -89,7 +89,7 @@ export default function About() {
               className="mirror-card absolute left-[4%] top-[22%] z-0 h-[58%] w-[24%] drop-shadow-[0_14px_24px_rgba(10,40,80,0.16)]"
             >
               <div className="relative h-full w-full overflow-hidden" style={{ clipPath: "url(#shapeLeft)" }}>
-                <Img src={IMG_LEFT} alt="Guruji Colours Enterprises" className="h-full w-full object-cover" />
+                <Img src={IMG_LEFT} alt="Vaibhav International" className="h-full w-full object-cover" />
                 <MirrorShine delay={1.5} />
               </div>
             </motion.div>
@@ -164,7 +164,7 @@ export default function About() {
         <Reveal direction="up" delay={0.15} className="px-[5%] lg:px-0 lg:pl-[3%] lg:pr-[4%]">
           <span className="block h-[3px] w-10 rounded-full bg-brand-600" />
           <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw] mb-8">
-            About Guruji Colours Enterprises
+            About <span className="text-brand-600"> {company.name}</span>
           </h2>
           <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8">
             <strong className="font-bold">{company.name}</strong> Enterprises is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state.

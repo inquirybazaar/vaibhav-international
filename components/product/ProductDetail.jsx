@@ -609,7 +609,7 @@ export default function ProductDetail({ product, related = [] }) {
           />
           <div className="relative max-w-2xl">
             <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]">
-              Why buy from Guruji Colours
+              Why buy from Vaibhav International
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.8] text-white/80">
               A dependable source for titanium dioxide, pigments, carbon black,

@@ -16,8 +16,8 @@ import { categories } from "@/lib/products";
 
 const CONTACT = {
   phone: "+91 82873 26940",
-  email: "gurujicoloursenterprises@gmail.com",
-  address: "Guruji Colours Enterprises, Motilal Road, Block B, Adarsh Nagar, New Delhi, Delhi 110033, India",
+  email: "vaibhavinternational@gmail.com",
+  address: "Vaibhav International, Motilal Road, Block B, Adarsh Nagar, New Delhi, Delhi 110033, India",
   hours: "Mon – Sat, 9:30 AM – 6:30 PM",
 };
 

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 export const metadata = {
   title: "Blogs",
   description:
-    "Articles, guides and updates on titanium dioxide, resins, stearates, road marking materials and industrial chemicals from Guruji Colours Enterprises.",
+    "Articles, guides and updates on titanium dioxide, resins, stearates, road marking materials and industrial chemicals from Vaibhav International.",
 }
 
 export default function Blogs() {

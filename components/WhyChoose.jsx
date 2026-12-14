@@ -126,7 +126,7 @@ export default function WhyChoose() {
 
               <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.17em] text-[#1b3f8b]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#d4a537]" />
-                Why Choose Guruji Colours Enterprises?
+                Why Choose Vaibhav International?
               </span>
 
               <h2 className="mt-14 font-serif text-[39px] font-medium leading-[1.08] tracking-[-0.045em] text-[#0f2a5c] sm:text-5xl xl:text-[4.05vw]">

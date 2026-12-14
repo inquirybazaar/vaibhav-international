@@ -40,7 +40,7 @@ export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }
     <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
       <img
         src="/gt.webp"
-        alt="Guruji Colours Enterprises logo"
+        alt="Vaibhav International logo"
         className={`shrink-0 object-contain ${className}`}
       />
    {/* <span className="brand-name">
