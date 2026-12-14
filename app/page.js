@@ -8,7 +8,6 @@ import Carousel from "@/components/Carousel";
 import FeaturedProduct from "@/components/FeaturedProduct";
 import CategoriesP from "@/components/CategoriesP";
 import CTA from "@/components/CTA";
-import Testimonials from "@/components/Testimonials";
 import HowWeWork from "@/components/HowWeWork";
 import Products from "@/components/Products";
 import ContactUs from "@/components/ContatUs";
@@ -27,7 +26,6 @@ export default function Home() {
       <Products/>
       <Industries />
       <VideoReveal />
-      <Testimonials />
       <Faq />
       <ContactUs/>
     </main>

@@ -16,43 +16,43 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import Molecule from "@/components/ui/Molecule";
 import Link from "next/link";
-import { yearsInBusiness, industries } from "@/lib/company";
+import { company } from "@/lib/company";
 import { productCount, categories } from "@/lib/products";
 
 const features = [
   {
     icon: ShieldCheck,
-    title: "One supplier, 50+ grades",
-    description: "Switch grades or brands without opening a new vendor account.",
+    title: "Manufacturer",
+    description: "Titanium dioxide, pigments and industrial chemicals from New Delhi.",
   },
   {
     icon: FlaskConical,
-    title: "Prices you can see",
-    description: "Every grade has a listed price, and quotes come [the same working day].",
+    title: "Wide product range",
+    description: "Rutile and anatase TiO\u2082, carbon black, minerals and polymer additives.",
   },
   {
     icon: Lightbulb,
-    title: "Global, Indian and value grades",
-    description: "Match the grade to your budget and performance target, from ₹178 to ₹360 per kg",
-  },
-  {
-    icon: Handshake,
-    title: "Grade matching from your TDS",
-    description: "Send your current data sheet and we'll recommend equivalents and samples.",
+    title: "Wholesale and retail",
+    description: "We supply both wholesale and retail requirements.",
   },
   {
     icon: Globe,
-    title: "A verified business",
-    description: `GST TrustSEAL verified on IndiaMART. GSTIN 07LVXPS5272F1ZK`,
+    title: "Export markets",
+    description: "Supplying the UK, South Africa, the USA and more.",
+  },
+  {
+    icon: Handshake,
+    title: "Registered business",
+    description: `GSTIN ${company.gst}. Udyam ${company.udyam}.`,
   },
 ];
 
 const stats = [
-  { icon: Award, value: `${yearsInBusiness()}+`, label: "Years of Experience" },
-  { icon: FlaskConical, value: "280+", label: "Raw Materials" },
-  { icon: Users, value: `${industries.length}`, label: "Industries Served" },
-  { icon: Globe, value: `${categories.length}`, label: "Core Product Categories" },
-  { icon: ShieldCheck, value: "ISO", label: "Certified" },
+  { icon: Award, value: company.gstSince, label: "GST Registered" },
+  { icon: Users, value: company.employees, label: "Employees" },
+  { icon: FlaskConical, value: company.turnover, label: "Annual Turnover" },
+  { icon: Globe, value: `${categories.length}`, label: "Product Categories" },
+  { icon: ShieldCheck, value: "MSME", label: "Udyam Registered" },
 ];
 
 const containerVariants = {
@@ -140,8 +140,8 @@ export default function WhyChoose() {
               </h2>
 
               <p className="mt-7 max-w-[440px] text-[15px] leading-[1.8] text-[#5b6b85] sm:text-[17px]">
-                Quality-checked titanium dioxide, resins, stearates and road-marking materials,
-                backed by a team that has been supplying industry since 2004.
+                Titanium dioxide, pigments, carbon black and industrial chemicals from a
+                New Delhi manufacturer.
               </p>
 
               <div className="mt-8 flex items-center gap-5">

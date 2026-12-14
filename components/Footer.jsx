@@ -88,7 +88,7 @@ export default function Footer() {
                 <img src="/vi_tran_logo.png" alt="Vaibhav International" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600 font-bold leading-none text-brand-900">
-                Since 2004, Vaibhav International has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.
+                Vaibhav International is a New Delhi manufacturer of titanium dioxide, pigment powders, carbon black and industrial chemicals.
               </p>
 
               <div className="mt-6 flex gap-3">
