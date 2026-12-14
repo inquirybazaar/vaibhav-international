@@ -39,13 +39,13 @@ export default function Logo({ variant = "dark", className = "h-[52px] w-auto" }
   return (
     <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
       <img
-        src="/gt.webp"
+        src="/vi_tran_logo.png"
         alt="Vaibhav International logo"
         className={`shrink-0 object-contain ${className}`}
       />
    {/* <span className="brand-name">
   Guruji <span className="brand-name-accent">Colours Enterprises</span>
 </span> */}
-    </Link>
+    </Link> 
   );
 }

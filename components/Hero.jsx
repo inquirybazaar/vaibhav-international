@@ -60,14 +60,14 @@ export default function Hero() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
-              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-brand-800"
+              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px]"
             >
               Explore Our Products <ArrowRight className="h-4 w-4" />
             </Link>
             <button
               type="button"
               onClick={() => setQuoteOpen(true)}
-              className="btn-primary bg-brand-800 !rounded-full !px-8 !py-4 !text-[17px]"
+              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px]"
             >
               Get a Quote <ArrowRight className="h-4 w-4" />
             </button>

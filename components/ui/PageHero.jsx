@@ -50,7 +50,7 @@ export default function PageHero({
             <span key={`${crumb.label}-${i}`} className="inline-flex items-center gap-2">
               {i > 0 && <ChevronRight size={16} />}
               {crumb.href ? (
-                <Link href={crumb.href} className="hover:text-[#154f7b]">
+                <Link href={crumb.href} className="hover:text-gold-deep">
                   {crumb.label}
                 </Link>
               ) : (

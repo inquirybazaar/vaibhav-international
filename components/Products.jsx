@@ -83,7 +83,7 @@ function ProductCard({ p, index }) {
                 <p className="text-[12.5px] font-medium text-[#52667d]">Price on request</p>
               )}
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition duration-300 group-hover:translate-x-0.5 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-gold-ink transition duration-300 group-hover:translate-x-0.5 group-hover:brightness-105">
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>
@@ -188,20 +188,20 @@ function CategorySheet({ open, onClose, value, onSelect }) {
                       onClick={() => onSelect(c.id)}
                       aria-pressed={on}
                       className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-3.5 text-left transition ${
-                        on ? "bg-[#0a2e6e] text-white" : "text-[#0f2a5c] active:bg-[#f0f6fe]"
+                        on ? "bg-gold text-gold-ink" : "text-[#0f2a5c] active:bg-gold-soft"
                       }`}
                     >
                       <span className="flex-1 text-[15px] font-medium">{c.label}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
-                          on ? "bg-white/20 text-white" : "bg-[#eef6fd] text-[#1b3f8b]"
+                          on ? "bg-white/50 text-gold-ink" : "bg-[#eef6fd] text-[#1b3f8b]"
                         }`}
                       >
                         {c.count}
                       </span>
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                          on ? "border-[#d6b65f] bg-[#d6b65f] text-[#0a2e6e]" : "border-[#c5d4e8]"
+                          on ? "border-gold-ink bg-white text-gold-ink" : "border-[#c5d4e8]"
                         }`}
                       >
                         {on && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -293,14 +293,14 @@ export default function Products() {
         aria-pressed={on}
         className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
           on
-            ? "border-[#0a2e6e] bg-[#0a2e6e] text-white shadow-[0_8px_18px_-8px_rgba(10,46,110,0.7)]"
+            ? "border-gold bg-gold text-gold-ink shadow-[0_8px_18px_-8px_rgba(176,125,36,0.7)]"
             : "border-[#dbe6f5] bg-white text-[#0f2a5c] hover:border-[#d6b65f]"
         }`}
       >
         {label}
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-            on ? "bg-white/20 text-white" : "bg-[#eef6fd] text-[#1b3f8b]"
+            on ? "bg-white/50 text-gold-ink" : "bg-[#eef6fd] text-[#1b3f8b]"
           }`}
         >
           {count}
@@ -362,11 +362,11 @@ export default function Products() {
               aria-expanded={sheetOpen}
               className={`relative flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full border pl-4 pr-3 text-[14px] font-medium transition sm:hidden ${
                 activeCat
-                  ? "border-[#0a2e6e] bg-[#0a2e6e] text-white"
+                  ? "border-gold bg-gold text-gold-ink"
                   : "border-[#dbe6f5] bg-white text-[#0f2a5c]"
               }`}
             >
-              <ListFilter className={`h-4 w-4 shrink-0 ${activeCat ? "text-[#d6b65f]" : "text-[#52667d]"}`} />
+              <ListFilter className={`h-4 w-4 shrink-0 ${activeCat ? "text-gold-ink" : "text-[#52667d]"}`} />
               <span className="min-w-0 flex-1 truncate text-left">
                 {activeCat ? activeCat.label : "Filter"}
               </span>
@@ -401,7 +401,7 @@ export default function Products() {
           {hasFilters && (
             <button
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#eef6fd] px-3.5 py-1.5 text-[13px] font-medium text-[#1b3f8b] transition hover:bg-[#dcecfa]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1.5 text-[13px] font-medium text-gold-deep transition hover:brightness-95"
             >
               <X className="h-3.5 w-3.5" />
               Clear filters
@@ -425,7 +425,7 @@ export default function Products() {
             </p>
             <button
               onClick={reset}
-              className="mt-5 rounded-full bg-[#0a2e6e] px-6 py-2.5 text-[14px] font-semibold text-white transition hover:bg-[#123f91]"
+              className="mt-5 rounded-full bg-gold px-6 py-2.5 text-[14px] font-semibold text-gold-ink transition hover:brightness-105"
             >
               Clear filters
             </button>
@@ -437,10 +437,10 @@ export default function Products() {
           <div className="mt-8 flex justify-center sm:mt-10">
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+              className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
             >
               Show more products
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep">
                 <ArrowRight className="h-4 w-4 rotate-90" />
               </span>
             </button>

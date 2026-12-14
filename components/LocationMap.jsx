@@ -17,7 +17,7 @@ export default function LocationMap() {
         href={`https://www.google.com/maps/search/?api=1&query=${q}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-[#154f7b] shadow-lg ring-1 ring-[#dce6f2] transition hover:bg-[#154f7b] hover:text-white"
+        className="absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-gold-deep shadow-lg ring-1 ring-[#dce6f2] transition hover:bg-gold hover:text-gold-ink"
       >
         <MapPin className="h-4 w-4" aria-hidden="true" />
         Open in Google Maps

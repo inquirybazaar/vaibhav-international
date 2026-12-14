@@ -200,7 +200,7 @@ export default function About() {
             })}
           </div>
 
-<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-brand-800 !px-9 !py-4 !text-[16px]">
+<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !px-9 !py-4 !text-[16px]">
   Know More About Us <ArrowRight className="h-5 w-5" />
 </Link>
         </Reveal>

@@ -54,7 +54,7 @@ function DateTab({ date }) {
 function ArrowButton() {
   return (
     <span
-      className="h-10 w-10 inline-flex shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-brand-900 transition-all duration-300 group-hover:rotate-12 group-hover:border-brand-900 group-hover:bg-brand-900 group-hover:text-white"
+      className="h-10 w-10 inline-flex shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold-soft text-gold-deep transition-all duration-300 group-hover:rotate-12 group-hover:border-gold group-hover:bg-gold group-hover:text-gold-ink"
     >
       <ArrowUpRight className="h-[18px] w-[18px]" aria-hidden="true" />
     </span>

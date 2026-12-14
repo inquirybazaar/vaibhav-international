@@ -64,7 +64,7 @@ function CategoryCard({ c, index }) {
             {String(index + 1).padStart(2, "0")}
           </span>
 
-          <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-brand-900 text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-[#0a2e6e] sm:right-3 sm:top-3 sm:h-9 sm:w-9">
+          <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-gold text-gold-ink backdrop-blur-md transition-colors group-hover:bg-white group-hover:bg-none group-hover:text-gold-deep sm:right-3 sm:top-3 sm:h-9 sm:w-9">
             <ArrowRight className="h-4 w-4" />
           </span>
         </div>
@@ -182,10 +182,10 @@ export default function CategoriesP() {
               <motion.div whileHover={{ scale: 1.04 }} className="shrink-0">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-3 rounded-full border border-[#d3b76e] bg-brand-800 py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+                  className="inline-flex items-center gap-3 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
                 >
                   Explore All Categories
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0a2e6e] sm:h-10 sm:w-10">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gold-deep sm:h-10 sm:w-10">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>

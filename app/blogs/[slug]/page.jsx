@@ -74,7 +74,7 @@ export default async function BlogDetailPage({ params }) {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-            <Link href="/blogs" className="inline-flex items-center gap-2 font-semibold text-brand-900 hover:text-brand-600">
+            <Link href="/blogs" className="inline-flex items-center gap-2 font-semibold text-gold-deep hover:text-gold-bright">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to all blogs
             </Link>
             <Link href="/contact" className="btn-primary">

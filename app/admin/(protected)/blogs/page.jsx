@@ -20,7 +20,7 @@ export default async function AdminBlogs() {
         <h1 className="text-[1.7rem] font-extrabold tracking-tight text-[#0b1623]">
           All blogs <span className="text-base font-semibold text-slate-500">({blogs.length})</span>
         </h1>
-        <Link href="/admin/blogs/new" className="rounded-xl bg-[#0b1623] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#16293f]">
+        <Link href="/admin/blogs/new" className="rounded-xl bg-gold px-5 py-3 text-sm font-bold text-gold-ink transition hover:brightness-105">
           + Add blog
         </Link>
       </div>

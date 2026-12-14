@@ -122,13 +122,13 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#154f7b] px-5 text-[12px] font-bold text-white transition-colors hover:bg-[#0754d2]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-gold px-5 text-[12px] font-bold text-gold-ink transition-colors hover:brightness-105"
               >
                 Explore Products <ArrowRight size={15} />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#b9cbe4] bg-white px-5 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:bg-[#f2f7ff]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-gold bg-white px-5 text-[12px] font-bold text-gold-deep transition-all hover:border-gold-bright hover:bg-gold-soft"
               >
                 Talk to Our Team
               </Link>
@@ -244,7 +244,7 @@ export default function AboutPage() {
         </h3>
         <Link
           href="/products"
-          className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-[10px] bg-white px-4 text-[12px] font-bold text-[#0b1730] transition-colors hover:bg-[#e8f0ff]"
+          className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-[10px] bg-white px-4 text-[12px] font-bold text-gold-deep transition-colors hover:bg-gold-soft"
         >
           View all products <ArrowRight size={15} />
         </Link>
@@ -324,7 +324,7 @@ const grow = isLonelyLast
                 Explore range
               </span>
             </div>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#154f7b] text-white shadow-[0_4px_10px_rgba(8,102,245,0.3)] transition-all duration-500 group-hover:translate-x-1 group-hover:bg-white group-hover:text-[#0b1730]">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-gold-ink shadow-[0_4px_10px_rgba(176,125,36,0.35)] transition-all duration-500 group-hover:translate-x-1 group-hover:bg-white group-hover:bg-none group-hover:text-gold-deep">
               <ArrowRight size={14} className="transition-transform duration-500 group-hover:-rotate-45" />
             </span>
           </div>

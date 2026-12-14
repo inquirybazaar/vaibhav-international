@@ -131,10 +131,10 @@ export default function HowWeWork() {
         <div className="mt-10 flex justify-center sm:mt-14">
           <Link
             href="/contact"
-            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
           >
             Start Your Enquiry
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition group-hover:translate-x-0.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>

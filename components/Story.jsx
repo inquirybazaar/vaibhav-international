@@ -622,7 +622,7 @@ export default function Story() {
               materials, driven by quality, reliability and customer success.
             </motion.p>
             <Magnetic className="mt-6">
-              <a href="/about#story" className="btn-outline !px-5 !py-2 !text-[13px] !font-bold !text-brand">
+              <a href="/about#story" className="btn-outline !px-5 !py-2 !text-[13px] !font-bold">
                 Read Our Story <ArrowRight size={14} />
               </a>
             </Magnetic>
