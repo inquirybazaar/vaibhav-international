@@ -12,7 +12,7 @@ import {
 
 
 const TAU = Math.PI * 2;
-const TILT = 0.3; // camera looks slightly down on the pile
+const TILT = 0.37; // camera looks slightly down on the plates
 const COS = Math.cos(TILT);
 const SIN = Math.sin(TILT);
 
@@ -23,6 +23,19 @@ const smooth = (a, b, v) => {
 };
 const lerp = (a, b, t) => a + (b - a) * t;
 const rand = (a, b) => a + Math.random() * (b - a);
+
+const POWDERS = [
+  { name: "Titanium Dioxide", rgb: [250, 250, 252] },
+  { name: "Carbon Black", rgb: [28, 28, 30] },
+  { name: "Iron Oxide", rgb: [190, 45, 35] },
+  { name: "Yellow Pigment", rgb: [240, 195, 35] },
+  { name: "Green Pigment", rgb: [35, 155, 75] },
+];
+const N = POWDERS.length;
+
+const mix = (c, w) => [lerp(c[0], 255, w), lerp(c[1], 255, w), lerp(c[2], 255, w)];
+const rgba = (c, a, k = 1) =>
+  `rgba(${Math.min(255, c[0] * k) | 0},${Math.min(255, c[1] * k) | 0},${Math.min(255, c[2] * k) | 0},${a})`;
 
 const hash = (x, y) => {
   let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0;
@@ -43,45 +56,45 @@ const vnoise = (x, y) => {
   return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
 };
 
-// Irregular footprint: the pile's base radius changes with angle
-const footR = (th, R) =>
-  R * (1 + 0.4 * (vnoise(Math.cos(th) * 1.8 + 5, Math.sin(th) * 1.8 + 9) - 0.5));
+// Irregular footprint
+const footR = (th, R, o) =>
+  R * (1 + 0.38 * (vnoise(Math.cos(th) * 1.8 + 5 + o, Math.sin(th) * 1.8 + 9 + o) - 0.5));
 
-// Low/medium-frequency shape of the heap (shared by texture + particles)
-const baseHeight = (X, Y, R, H) => {
+// Heap shape: a cone at the angle of repose, with slumps and clumps
+const baseHeight = (X, Y, R, H, o) => {
   const r = Math.hypot(X, Y);
-  const Rm = footR(Math.atan2(Y, X), R);
+  const Rm = footR(Math.atan2(Y, X), R, o);
   if (r >= Rm) return 0;
-  const e = R * 0.04; // rounds the very tip
+  const e = R * 0.05;
   const rs = (Math.sqrt(r * r + e * e) - e) / (Math.sqrt(Rm * Rm + e * e) - e);
   const u = clamp(1 - rs);
-  const lump = 1 - smooth(0.88, 1, u); // keep the apex under the stream
-  let h = H * Math.pow(u, 1.08);
-  h += H * 0.16 * (vnoise(X * 0.007 + 3, Y * 0.009 + 7) - 0.5) * Math.sqrt(u) * lump; // big slumps
-  h += H * 0.07 * (vnoise(X * 0.028 + 17, Y * 0.028 + 29) - 0.5) * smooth(0, 0.12, u) * lump; // clumps
+  const lump = 1 - smooth(0.86, 1, u);
+  let h = H * Math.pow(u, 1.0);
+  h += H * 0.14 * (vnoise(X * 0.02 + 3 + o, Y * 0.025 + 7) - 0.5) * Math.sqrt(u) * lump;
+  h += H * 0.07 * (vnoise(X * 0.07 + 17 + o, Y * 0.07 + 29) - 0.5) * smooth(0, 0.12, u) * lump;
   return Math.max(0, h);
 };
 
-// Soft white dot used for bokeh, sparkles and dust (cheaper than shadowBlur).
-const makeSprite = () => {
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
-  const g = c.getContext("2d");
+// Soft tinted dot for dust puffs and glows
+const makeSprite = (c) => {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 64;
+  const g = cv.getContext("2d");
   const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, "rgba(255,255,255,1)");
-  grad.addColorStop(0.25, "rgba(210,240,255,.55)");
-  grad.addColorStop(1, "rgba(150,210,255,0)");
+  grad.addColorStop(0, rgba(mix(c, 0.6), 0.9));
+  grad.addColorStop(0.4, rgba(c, 0.35));
+  grad.addColorStop(1, rgba(c, 0));
   g.fillStyle = grad;
   g.fillRect(0, 0, 64, 64);
-  return c;
+  return cv;
 };
 
-
-const buildMound = (R, H, ts) => {
+// Pre-renders one lit, grainy powder heap in the plate's colour
+const buildHeap = (R, H, ts, c, o) => {
   const LIM = 1.5 * R;
-  const REACH = 1.28 * R;
+  const REACH = 1.3 * R;
   const cssW = LIM * 2;
-  const oy = H * COS + 0.14 * H;
+  const oy = H * COS + 0.12 * H;
   const cssH = oy + LIM * SIN + 0.1 * H;
   const ox = cssW / 2;
   const tw = Math.ceil(cssW * ts);
@@ -89,11 +102,11 @@ const buildMound = (R, H, ts) => {
 
   const hf = (X, Y) => {
     if (X * X + Y * Y > REACH * REACH) return 0;
-    let h = baseHeight(X, Y, R, H);
+    let h = baseHeight(X, Y, R, H, o);
     if (h > 0) {
       const g = smooth(0, 0.06, h / H);
-      h += (vnoise(X * 0.13 + 41, Y * 0.13 + 53) - 0.5) * 0.009 * H * g; // crumbly bumps
-      h += (vnoise(X * 0.45 + 61, Y * 0.45 + 71) - 0.5) * 0.005 * H * g; // grain
+      h += (vnoise(X * 0.3 + 41 + o, Y * 0.3 + 53) - 0.5) * 0.012 * H * g;
+      h += (vnoise(X * 0.9 + 61 + o, Y * 0.9 + 71) - 0.5) * 0.007 * H * g;
     }
     return h;
   };
@@ -102,12 +115,14 @@ const buildMound = (R, H, ts) => {
   const d = img.data;
   const first = new Int32Array(tw).fill(th);
 
-  // soft light from upper-left / above
-  const lx = -0.45, ly = 0.35, lz = 0.82;
-  const ll = Math.sqrt(lx * lx + ly * ly + lz * lz);
+  // light from upper-left, slightly in front
+  const lx = -0.5, ly = 0.4, lz = 0.78;
+  const ll = Math.hypot(lx, ly, lz);
   const Lx = lx / ll, Ly = ly / ll, Lz = lz / ll;
-  const eps = 1.0;
-  const step = 0.9 / ts;
+  const eps = 0.8;
+  const step = 0.8 / ts;
+  const shade = [c[0] * 0.28, c[1] * 0.28, c[2] * 0.3];
+  const lit = mix(c, 0.35);
 
   for (let ix = 0; ix < tw; ix++) {
     const X = ix / ts - ox;
@@ -115,7 +130,6 @@ const buildMound = (R, H, ts) => {
     if (lim2 <= 0) continue;
     const Ymax = Math.sqrt(lim2);
     let top = th;
-
     for (let Y = Ymax; Y >= -Ymax; Y -= step) {
       const h = hf(X, Y);
       if (h <= 0) continue;
@@ -127,90 +141,80 @@ const buildMound = (R, H, ts) => {
       const nl = Math.sqrt(hx * hx + hy * hy + 1);
       const dif = Math.max(0, (-hx * Lx - hy * Ly + Lz) / nl);
       const hr = h / H;
-      const ao = 0.72 + 0.28 * smooth(0, 0.3, hr);
-      const t = clamp((0.2 + 0.85 * dif) * ao);
+      const ao = 0.6 + 0.4 * smooth(0, 0.35, hr); // darker at the foot
+      const t = clamp((0.12 + 0.95 * dif) * ao);
 
-      // neutral, slightly cool white (matte powder)
       let r, g, b;
-      if (t < 0.55) {
-        const k = t / 0.55;
-        r = lerp(92, 196, k);
-        g = lerp(108, 208, k);
-        b = lerp(132, 222, k);
+      if (t < 0.6) {
+        const k = t / 0.6;
+        r = lerp(shade[0], c[0], k);
+        g = lerp(shade[1], c[1], k);
+        b = lerp(shade[2], c[2], k);
       } else {
-        const k = (t - 0.55) / 0.45;
-        r = lerp(196, 250, k);
-        g = lerp(208, 252, k);
-        b = lerp(222, 255, k);
+        const k = (t - 0.6) / 0.4;
+        r = lerp(c[0], lit[0], k);
+        g = lerp(c[1], lit[1], k);
+        b = lerp(c[2], lit[2], k);
       }
-      const rnd = Math.random();
-      const grain = 0.9 + 0.2 * Math.random();
+      // matte powder grain: per-pixel brightness noise + light/dark flecks
+      const grain = 0.82 + 0.36 * Math.random();
       r *= grain; g *= grain; b *= grain;
-      if (rnd < 0.015) { r += 40; g += 40; b += 40; }
-      else if (rnd < 0.035) { r -= 30; g -= 30; b -= 30; }
-      const a = smooth(0.0008 * H, 0.012 * H, h) * 255;
+      const rnd = Math.random();
+      if (rnd < 0.03) { r += 55; g += 55; b += 55; }
+      else if (rnd < 0.07) { r *= 0.7; g *= 0.7; b *= 0.7; }
+      const a = smooth(0.0008 * H, 0.014 * H, h) * 255;
 
       const r0 = Math.max(0, Math.floor(row));
-      for (let rr = r0; rr < top; rr++) {
-        const o = (rr * tw + ix) * 4;
-        d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = a;
+      // the first hit in a column must not smear down to the bottom of the texture
+      const end = top === th ? Math.min(th, r0 + 2) : top;
+      for (let rr = r0; rr < end; rr++) {
+        const p4 = (rr * tw + ix) * 4;
+        d[p4] = r; d[p4 + 1] = g; d[p4 + 2] = b; d[p4 + 3] = a;
       }
       if (a > 150 && r0 < first[ix]) first[ix] = r0;
       top = r0;
     }
   }
 
-  const c = document.createElement("canvas");
-  c.width = tw;
-  c.height = th;
-  const g2 = c.getContext("2d");
+  const cv = document.createElement("canvas");
+  cv.width = tw;
+  cv.height = th;
+  const g2 = cv.getContext("2d");
   g2.putImageData(img, 0, 0);
 
-  // ragged silhouette: loose grains along the contour
+  // loose grains breaking up the silhouette
   for (let ix = 0; ix < tw; ix++) {
     if (first[ix] >= th) continue;
     for (let k = 0; k < 3; k++) {
-      const gy = first[ix] + (Math.random() + Math.random() - 1.2) * 4 * ts;
-      g2.fillStyle = `rgba(238,244,250,${rand(0.3, 0.85)})`;
-      const s = rand(0.6, 1.5) * ts;
+      const gy = first[ix] + (Math.random() + Math.random() - 1.2) * 3 * ts;
+      g2.fillStyle = rgba(mix(c, 0.25), rand(0.3, 0.85));
+      const s = rand(0.5, 1.3) * ts;
       g2.fillRect(ix + Math.random(), gy, s, s);
     }
   }
-
-  // stray grains + tiny clumps lying on the floor around the foot
-  for (let k = 0; k < 900; k++) {
-    const th2 = Math.random() * TAU;
-    const dd = footR(th2, R) * (0.95 + 0.3 * Math.pow(Math.random(), 2));
-    const sx = (ox + Math.cos(th2) * dd) * ts;
-    const sy = (oy + Math.sin(th2) * dd * SIN) * ts;
-    const s = rand(0.6, 1.8) * ts;
-    g2.fillStyle = `rgba(225,234,244,${rand(0.3, 0.9)})`;
+  // stray grains on the plate around the foot
+  for (let k = 0; k < 700; k++) {
+    const a2 = Math.random() * TAU;
+    const dd = footR(a2, R, o) * (0.95 + 0.32 * Math.pow(Math.random(), 2));
+    const sx = (ox + Math.cos(a2) * dd) * ts;
+    const sy = (oy + Math.sin(a2) * dd * SIN) * ts;
+    const s = rand(0.5, 1.5) * ts;
+    g2.fillStyle = rgba(c, rand(0.3, 0.9), rand(0.8, 1.3));
     g2.fillRect(sx, sy, s, s);
   }
-  for (let k = 0; k < 28; k++) {
-    const th2 = Math.random() * TAU;
-    const dd = footR(th2, R) * (0.97 + 0.22 * Math.random());
-    const sx = (ox + Math.cos(th2) * dd) * ts;
-    const sy = (oy + Math.sin(th2) * dd * SIN) * ts;
-    const s = rand(1.5, 3.6) * ts;
-    g2.fillStyle = "rgba(205,218,232,.95)";
-    g2.beginPath();
-    g2.ellipse(sx, sy + s * 0.25, s * 1.1, s * 0.55, 0, 0, TAU);
-    g2.fill();
-    g2.fillStyle = "rgba(244,248,252,.95)";
-    g2.beginPath();
-    g2.ellipse(sx, sy, s, s * 0.7, 0, 0, TAU);
-    g2.fill();
-  }
+  return { cv, cssW, cssH, ox, oy };
+};
 
-  return { c, cssW, cssH, ox, oy };
+const bez3 = (a, b, c, d, u) => {
+  const m = 1 - u;
+  return m * m * m * a + 3 * m * m * u * b + 3 * m * u * u * c + u * u * u * d;
 };
 
 export default function VideoReveal({
   videoSrc = "/Titanium_dioxide_powder_pouring_d264ca45.mp4",
   poster = "/vdo_.webp",
   scrollDistanceVh = 300,
-  holdVh = 150, // extra scroll where the video stays pinned and fully visible
+  holdVh = 150,
   className = "",
 }) {
   const sectionRef = useRef(null);
@@ -221,374 +225,281 @@ export default function VideoReveal({
 
   const animVh = Math.max(150, scrollDistanceVh);
   const totalVh = animVh + holdVh;
-  const animEnd = animVh / totalVh; // fraction of scroll at which the animation completes
+  // progress starts when the section's top is 25% up the screen (LEAD vh before it pins),
+  // so the effect is already running while the section scrolls into view
+  const LEAD = 25;
+  const animEnd = (100 - LEAD + animVh) / (totalVh + 100 - LEAD);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end end"],
+    offset: ["start 0.75", "end end"],
   });
-
-  // 0 → 1 over the animation part only, then stays at 1 during the hold
   const animProgress = useTransform(scrollYProgress, [0, animEnd], [0, 1], {
     clamp: true,
   });
-
   const progress = useSpring(animProgress, {
     stiffness: 120,
     damping: 32,
     mass: 0.35,
   });
 
-  const backdropOpacity = useTransform(progress, [0.72, 0.97], [1, 0]);
-  const videoScale = useTransform(progress, [0.7, 1], [1.12, 1]);
-
+  // once the plates are set, the whole effect dissolves and the video takes over
+  const backdropOpacity = useTransform(progress, [0.84, 0.99], [1, 0]);
+  const canvasOpacity = useTransform(progress, [0.86, 0.97], [1, 0]);
+  const videoScale = useTransform(progress, [0.8, 1], [1.12, 1]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const stage = stageRef.current;
-    if (!canvas || !stage || reduce) return;
+    if (!canvas || !stage) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let width = 0;
     let height = 0;
-    let R = 0; // pile base radius
-    let H = 0; // pile height
-    let baseY = 0; // screen y of the ground centre under the apex
     let ts = 1;
-    let tex = null;
+    let plates = [];
+    let heaps = [];
+    let R = 0;
+    let H = 0;
     let rebuildTimer = 0;
-    const sprite = makeSprite();
+    const sprites = POWDERS.map((p) => makeSprite(p.rgb));
+    const grainCol = POWDERS.map((p) => rgba(mix(p.rgb, 0.2), 1));
+    const grainColHi = POWDERS.map((p) => rgba(p.rgb, 1));
 
-    const particles = Array.from({ length: 2600 }, (_, i) => ({
+    // fine grains, like the previous transition
+    const particles = Array.from({ length: 5600 }, (_, i) => {
+      const corner = Math.floor(Math.random() * 4);
+      return {
+      corner,
+      dir: corner % 2 ? 1 : -1, // opposite corners spiral in opposite directions
+      arm: (i % 3) * (TAU / 3) + rand(-0.35, 0.35), // 3 spiral arms per corner
+      turns: rand(1.3, 2.2),
+      sAmp: rand(0.025, 0.1), // spiral radius, as a fraction of the screen's short side
       id: i,
-      seed: Math.random(),
-      spread: rand(-1, 1),
-      angle: rand(0, TAU),
+      ci: i % N,
+      delay: rand(0.0, 0.26),
+      dur: rand(0.3, 0.42),
+      spread: rand(-0.9, 0.9),
+      dist: rand(0.3, 0.85),
+      p2x: rand(-1, 1),
+      p2y: rand(0.2, 0.5),
+      ang: rand(0, TAU),
+      rr: Math.sqrt(Math.random()),
+      size: rand(0.5, 1.8),
       phase: rand(0, TAU),
-      size: rand(0.5, 1.9),
-      alpha: rand(0.45, 1),
-      drift: rand(-0.8, 0.8),
-      fill: Math.random(),
-      a: rand(0.05, Math.PI - 0.05),
-      stream: i % 6 === 0,
-      spill: i % 9 === 1,
-    }));
-    const slides = Array.from({ length: 90 }, () => ({
-      seed: Math.random(),
-      a: rand(0.12, Math.PI - 0.12),
-      j: rand(-1, 1),
-      size: rand(0.6, 1.3),
-    }));
-
-    const bokeh = Array.from({ length: 36 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: rand(6, 22),
-      a: rand(0.08, 0.3),
-      ph: rand(0, TAU),
-    }));
-
-    const stateAt = (p) => ({
-      p,
-      t: p * 3,
-      sweep: smooth(0, 0.14, p),
-      toSwirl: smooth(0.2, 0.42, p),
-      toMound: smooth(0.4, 0.66, p),
-      toStream: smooth(0.4, 0.5, p),
-      dis: smooth(0.76, 1, p),
-      sc: lerp(0.45, 1, smooth(0.42, 0.7, p)),
+      glint: Math.random() < 0.035,
+      hi: Math.random() < 0.3,
+      };
     });
+    // bigger, very faint dust clouds that travel with the grains
+    const puffs = Array.from({ length: 70 }, (_, i) => ({
+      ...particles[i * 7],
+      r: rand(16, 44),
+      a: rand(0.05, 0.12),
+    }));
 
-    const place = (q, S, o) => {
-      const { t } = S;
-      const cx = width * 0.5;
-      const min = Math.min(width, height);
-      const cy = height * 0.5;
-      const s = q.seed;
-      const sc = S.sc;
+    const corners = () => [
+      [-10, -10],
+      [width + 10, -10],
+      [-10, height + 10],
+      [width + 10, height + 10],
+    ];
 
-      // sweep: S-shaped flowing ribbon
-      let x = lerp(-width * 0.15, width * 1.1, s) - (1 - S.sweep) * width * 0.35;
-      let y =
-        cy +
-        (0.5 - s) * height * 0.42 +
-        Math.sin(s * 9 + t * 2 + q.phase * 0.2) * height * 0.1 +
-        q.spread * height * (0.04 + 0.1 * Math.abs(Math.sin(s * 5)));
-
-      // swirl
-      const rn = 0.08 + s * 0.42;
-      const ang = q.angle * 0.1 + s * 7 + t * (1.5 - s * 0.7);
-      x = lerp(x, cx + Math.cos(ang) * min * rn * 1.3, S.toSwirl);
-      y = lerp(y, cy + Math.sin(ang) * min * rn * 0.6 + q.spread * 6, S.toSwirl);
-
-      // pile surface / falling stream
-   const w = q.stream ? S.toStream : S.toMound;
-      if (w > 0.001) {
-        let mx;
-        let my;
-        if (q.stream) {
-          const frac = (s * 6 + t * 1.3) % 1;
-          const apexY = baseY - H * COS * sc + 4;
-          mx = cx + Math.sin(frac * 5 + q.phase) * 3 + q.spread * (1.5 + frac * 6);
-          my = lerp(-10, apexY, frac);
-        } else if (q.spill) {
-          const r = footR(q.angle, R) * (0.98 + 0.4 * q.fill);
-          mx = cx + Math.cos(q.angle) * r * sc;
-          my = baseY + Math.sin(q.angle) * r * SIN * sc * 0.9;
-        } else {
-          const r = footR(q.a, R) * Math.sqrt(q.fill) * 0.98;
-          const X = Math.cos(q.a) * r;
-          const Y = Math.sin(q.a) * r;
-          const h = baseHeight(X, Y, R, H);
-          mx = cx + X * sc;
-          my = baseY + (-h * COS + Y * SIN) * sc;
-        }
-        x = lerp(x, mx, w);
-        y = lerp(y, my, w);
-      }
-
-      // dissolve: burst away from the pile
-      const out = Math.atan2(y - (baseY - H * 0.4 * sc), x - cx) + q.drift * 0.6;
-      const travel = S.dis * min * (0.12 + s * 0.6);
-      x += Math.cos(out) * travel;
-      y += Math.sin(out) * travel - S.dis * height * 0.1;
-
-      x += Math.sin(t * 1.7 + q.phase) * (1 + q.size);
-      y += Math.cos(t * 1.4 + q.phase) * (1 + q.size);
-      o.x = x;
-      o.y = y;
+    const glint = (x, y, r, a) => {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x - r, y);
+      ctx.lineTo(x + r, y);
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x, y + r);
+      ctx.stroke();
     };
 
-    const icon = (x, y, r, kind, a) => {
+    const fillK = (f) => 0.22 + 0.78 * Math.pow(f, 0.8);
+
+    // where a grain is when it is at u (0..1) of its flight
+    const path = (q, c, tx, ty, u, t, out) => {
+      const cx0 = width * 0.5;
+      const cy0 = height * 0.5;
+      const base = Math.atan2(cy0 - c[1], cx0 - c[0]) + q.spread * 0.9;
+      const m = Math.min(width, height);
+      const p1x = c[0] + Math.cos(base) * m * q.dist * 1.5;
+      const p1y = c[1] + Math.sin(base) * m * q.dist * 1.5;
+      const p2x = tx + q.p2x * width * 0.12;
+      const p2y = ty - q.p2y * height;
+      // spiral: grains wind around the path in arms, widest mid-flight, tight at both ends
+      const r = q.sAmp * m * Math.sin(Math.PI * Math.min(1, u * 1.05));
+      const a = q.dir * u * q.turns * TAU + q.arm + t * 0.5 * q.dir;
+      out.x = bez3(c[0], p1x, p2x, tx, u) + Math.cos(a) * r + Math.sin(t * 3 + q.phase) * 2;
+      out.y = bez3(c[1], p1y, p2y, ty, u) + Math.sin(a) * r * 0.85 + Math.cos(t * 2.6 + q.phase) * 2;
+    };
+
+    const drawPlate = (pl, i, a) => {
+      const drop = (1 - a) * -70;
+      const x = pl.x;
+      const y = pl.y + drop;
       ctx.save();
       ctx.globalAlpha = a;
-      const fillG = ctx.createLinearGradient(x, y - r, x, y + r);
-      fillG.addColorStop(0, "rgba(60,130,200,.45)");
-      fillG.addColorStop(1, "rgba(14,50,100,.55)");
-      ctx.fillStyle = fillG;
-      ctx.strokeStyle = "#9ae0ff";
-      ctx.lineWidth = 1.4;
-      ctx.shadowBlur = 18;
-      ctx.shadowColor = "rgba(90,200,255,.9)";
+      ctx.fillStyle = "rgba(0,0,0,.4)";
       ctx.beginPath();
-      for (let k = 0; k < 6; k++) {
-        const a2 = (TAU / 6) * k - Math.PI / 2;
-        const px = x + Math.cos(a2) * r;
-        const py = y + Math.sin(a2) * r;
-        k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-      }
-      ctx.closePath();
+      ctx.ellipse(x + pl.rx * 0.05, y + pl.ry * 0.3, pl.rx * 1.02, pl.ry * 1.02, 0, 0, TAU);
       ctx.fill();
-      ctx.stroke();
-      ctx.shadowBlur = 6;
+      const rim = ctx.createLinearGradient(x - pl.rx, y - pl.ry, x + pl.rx, y + pl.ry);
+      rim.addColorStop(0, "#f2f5f9");
+      rim.addColorStop(1, "#9eabbd");
+      ctx.fillStyle = rim;
       ctx.beginPath();
-      if (kind === 0) {
-        for (let k = 0; k < 6; k++) {
-          const a2 = (TAU / 6) * k;
-          const px = x + Math.cos(a2) * r * 0.34;
-          const py = y + Math.sin(a2) * r * 0.34;
-          k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        }
-        ctx.closePath();
-        ctx.moveTo(x + r * 0.34, y);
-        ctx.lineTo(x + r * 0.62, y);
-      } else if (kind === 1) {
-        for (let k = -1; k <= 1; k++) {
-          const yy = y + k * r * 0.26;
-          ctx.moveTo(x - r * 0.42, yy);
-          ctx.lineTo(x, yy - r * 0.2);
-          ctx.lineTo(x + r * 0.42, yy);
-          ctx.lineTo(x, yy + r * 0.2);
-          ctx.closePath();
-        }
-      } else {
-        ctx.moveTo(x, y + r * 0.42);
-        ctx.lineTo(x, y);
-        ctx.moveTo(x, y + r * 0.05);
-        ctx.quadraticCurveTo(x - r * 0.5, y - r * 0.05, x - r * 0.4, y - r * 0.45);
-        ctx.quadraticCurveTo(x + r * 0.05, y - r * 0.35, x, y + r * 0.05);
-        ctx.moveTo(x, y - r * 0.1);
-        ctx.quadraticCurveTo(x + r * 0.45, y - r * 0.1, x + r * 0.4, y - r * 0.45);
-      }
-      ctx.stroke();
+      ctx.ellipse(x, y, pl.rx, pl.ry, 0, 0, TAU);
+      ctx.fill();
+      const well = ctx.createRadialGradient(x - pl.rx * 0.25, y - pl.ry * 0.35, 0, x, y, pl.rx);
+      well.addColorStop(0, "#dbe2ec");
+      well.addColorStop(1, "#8794aa");
+      ctx.fillStyle = well;
+      ctx.beginPath();
+      ctx.ellipse(x, y + pl.ry * 0.04, pl.rx * 0.8, pl.ry * 0.78, 0, 0, TAU);
+      ctx.fill();
       ctx.restore();
-    };
-
-    // Ring lies flat on the same ground plane as the pile, so it wraps it.
-    const ring = (S, front, fade) => {
-      const a = smooth(0.5, 0.62, S.p) * fade;
-      if (a < 0.01) return;
-      const cx = width * 0.5;
-      const rx = R * 1.3;
-      const ry = rx * SIN;
-      const g = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
-      g.addColorStop(0, "rgba(110,200,255,.15)");
-      g.addColorStop(0.5, "rgba(160,230,255,1)");
-      g.addColorStop(1, "rgba(110,200,255,.15)");
-      ctx.save();
-      ctx.strokeStyle = g;
-      ctx.shadowColor = "rgba(70,180,255,.9)";
-      ctx.shadowBlur = front ? 18 : 8;
-      for (const k of [1, 1.1]) {
-        ctx.globalAlpha = a * (k === 1 ? (front ? 0.95 : 0.45) : 0.22);
-        ctx.lineWidth = k === 1 ? 1.7 : 1;
-        ctx.beginPath();
-        ctx.ellipse(cx, baseY, rx * k, ry * k, 0, front ? 0 : Math.PI, front ? Math.PI : TAU);
-        ctx.stroke();
-      }
-      ctx.restore();
-      for (let k = 0; k < 26; k++) {
-        const ang = (k / 26) * TAU + S.t * 0.9;
-        const sn = Math.sin(ang);
-        if (sn > 0 !== front) continue;
-        ctx.globalAlpha = a * 0.8;
-        ctx.drawImage(sprite, cx + Math.cos(ang) * rx - 5, baseY + sn * ry - 5, 10, 10);
-      }
     };
 
     const A = { x: 0, y: 0 };
     const B = { x: 0, y: 0 };
 
     const draw = () => {
-      if (!width || !height) return;
-      const p = clamp(progress.get());
-      const S = stateAt(p);
-      const S0 = stateAt(Math.max(0, p - 0.006));
-      const cx = width * 0.5;
+      if (!width || !height || !plates.length) return;
+      const p = reduce ? 1 : clamp(progress.get());
+      const t = p * 6;
+      const cs = corners();
       const min = Math.min(width, height);
-      const fade = 1 - smooth(0.8, 0.97, p);
-      const iconA = smooth(0.52, 0.64, p) * (1 - smooth(0.74, 0.86, p));
-      const moundA = smooth(0.46, 0.62, p) * (1 - smooth(0.76, 0.92, p));
-      const sc = S.sc;
 
       ctx.clearRect(0, 0, width, height);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "lighter";
 
-      const glow = ctx.createRadialGradient(cx, baseY - H * 0.4, 0, cx, baseY - H * 0.4, min * 0.75);
-      glow.addColorStop(0, `rgba(90,180,245,${0.18 * fade})`);
-      glow.addColorStop(1, "rgba(20,70,110,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
-      for (const b of bokeh) {
-        const bx = ((b.x + p * 0.25 + Math.sin(b.ph + S.t) * 0.01) % 1) * width;
-        const by = (b.y + Math.cos(b.ph + S.t * 0.7) * 0.02) * height;
-        ctx.globalAlpha = b.a * fade * (1 - S.toMound * 0.6);
-        ctx.drawImage(sprite, bx - b.r, by - b.r, b.r * 2, b.r * 2);
-      }
-
-      // light pool on the floor
-      if (S.toMound > 0.02) {
-        ctx.save();
-        ctx.translate(cx, baseY);
-        ctx.scale(1, SIN);
-        const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.5);
-        pool.addColorStop(0, `rgba(140,205,250,${0.4 * S.toMound * fade})`);
-        pool.addColorStop(1, "rgba(60,130,200,0)");
-        ctx.fillStyle = pool;
-        ctx.fillRect(-R * 2, -R * 2, R * 4, R * 4);
-        ctx.restore();
+      // faint corner charge and burst flash
+      for (let k = 0; k < 4; k++) {
+        const charge = smooth(0, 0.03, p) * (1 - smooth(0.03, 0.09, p));
+        const flash = Math.exp(-Math.pow((p - (0.035 + k * 0.01)) / 0.035, 2));
+        const a = charge * 0.35 + flash * 0.7;
+        if (a > 0.01) {
+          const r = min * (0.15 + 0.3 * flash);
+          ctx.globalAlpha = clamp(a);
+          ctx.drawImage(sprites[(k * 2) % N], cs[k][0] - r, cs[k][1] - r, r * 2, r * 2);
+        }
+        if (charge > 0.05) {
+          for (let g = 0; g < 5; g++) {
+            const tw = Math.max(0, Math.sin(t * 4 + g * 2 + k));
+            const ox = (k % 2 ? -1 : 1) * (18 + g * 24);
+            const oy = (k < 2 ? 1 : -1) * (12 + ((g * 37) % 60));
+            glint(cs[k][0] + ox, cs[k][1] + oy, 2 + tw * 4, tw * charge);
+          }
+        }
       }
       ctx.globalCompositeOperation = "source-over";
 
-      ring(S, false, fade);
-
-      // the lit 3D pile
-      if (moundA > 0.01 && tex) {
-        const k = sc * (1 + S.dis * 0.08);
-        ctx.globalAlpha = moundA;
-        ctx.drawImage(
-          tex.c,
-          cx - tex.ox * k,
-          baseY - tex.oy * k,
-          tex.cssW * k,
-          tex.cssH * k
-        );
+      // plate fills (how many grains have landed)
+      const fills = new Array(N).fill(0);
+      const totals = new Array(N).fill(0);
+      for (const q of particles) {
+        totals[q.ci]++;
+        if ((p - q.delay) / q.dur >= 1) fills[q.ci]++;
       }
+      const fill = fills.map((f, i) => clamp(f / totals[i]));
+      const plateA = plates.map((_, i) => smooth(0.04 + i * 0.03, 0.28 + i * 0.03, p));
 
-      ring(S, true, fade);
+      // plates + heaps
+      plates.forEach((pl, i) => {
+        if (plateA[i] <= 0.01) return;
+        drawPlate(pl, i, plateA[i]);
+        const f = fill[i];
+        const hp = heaps[i];
+        if (f > 0.005 && hp) {
+          const k = fillK(f);
+          const gx = pl.x;
+          const gy = pl.y + pl.ry * 0.06 + (1 - plateA[i]) * -70;
+          // contact shadow
+          ctx.fillStyle = "rgba(0,0,0,.28)";
+          ctx.beginPath();
+          ctx.ellipse(gx, gy + 2, R * 1.05 * k, R * 1.0 * SIN * k, 0, 0, TAU);
+          ctx.fill();
+          ctx.globalAlpha = plateA[i];
+          ctx.drawImage(hp.cv, gx - hp.ox * k, gy - hp.oy * k, hp.cssW * k, hp.cssH * k);
+          ctx.globalAlpha = 1;
+        }
+      });
 
+      // dust clouds travelling with the plumes
       ctx.globalCompositeOperation = "lighter";
-
-      // soft dust hugging the foot of the pile
-      if (S.toMound > 0.2) {
-        for (let k = 0; k < 12; k++) {
-          const ang = (k / 12) * TAU + S.t * 0.25;
-          const px = cx + Math.cos(ang) * R * 1.05 * sc;
-          const py = baseY + Math.sin(ang) * R * 1.05 * SIN * sc - H * 0.03;
-          const size = H * (0.3 + 0.08 * Math.sin(S.t * 2 + k)) * sc;
-          ctx.globalAlpha = 0.09 * S.toMound * fade * (1 - S.dis * 0.5);
-          ctx.drawImage(sprite, px - size, py - size * 0.7, size * 2, size * 1.4);
-        }
+      for (const q of puffs) {
+        const v = (p - q.delay) / q.dur;
+        if (v <= 0 || v >= 1) continue;
+        const pl = plates[q.ci];
+        const u = 1 - Math.pow(1 - v, 1.8);
+        const k = fillK(fill[q.ci]);
+        path(q, cs[q.corner], pl.x, pl.y - H * COS * k * 0.9, u, t, A);
+        const r = q.r * (0.6 + u);
+        ctx.globalAlpha = q.a * Math.sin(Math.PI * u);
+        ctx.drawImage(sprites[q.ci], A.x - r, A.y - r, r * 2, r * 2);
       }
 
-      // loose grains tumbling down the flanks
-          if (moundA > 0.05) {
-        ctx.fillStyle = "#e8f0f8";
-        for (const sl of slides) {
-          const frac = (sl.seed * 3 + S.t * 0.8) % 1;
-          const r = footR(sl.a, R) * (0.04 + 0.9 * frac);
-          const h = baseHeight(Math.cos(sl.a) * r, Math.sin(sl.a) * r, R, H);
-          const X = Math.cos(sl.a) * r;
-          const Y = Math.sin(sl.a) * r;
-          const x = cx + (X + sl.j * 3) * sc;
-          const y = baseY + (-h * COS + Y * SIN) * sc - sl.j * 2;
-          ctx.globalAlpha = moundA * Math.sin(frac * Math.PI) * 0.4;
-          ctx.fillRect(x, y, sl.size, sl.size);
-        }
-      }
-
-      // flying particles as short streaks along their path
+      // the fine grains: short streaks along their path
       ctx.lineCap = "round";
       for (let i = 0; i < particles.length; i++) {
         const q = particles[i];
-        const calm = q.stream ? 1 : 1 - 0.6 * S.toMound * (1 - clamp(S.dis * 1.6));
-        const alpha =
-          q.alpha * S.sweep * fade * calm * (0.78 + 0.22 * Math.sin(q.phase + S.t * 1.8));
-        if (alpha < 0.03) continue;
-        place(q, S, A);
-        place(q, S0, B);
-        const dx = A.x - B.x;
-        const dy = A.y - B.y;
-        const len = Math.hypot(dx, dy);
-        ctx.globalAlpha = clamp(alpha);
-              if (q.id % 25 === 0) {
-          const r = q.size * 4.5;
-          ctx.globalAlpha = clamp(alpha) * (1 - 0.85 * moundA);
-          ctx.drawImage(sprite, A.x - r, A.y - r, r * 2, r * 2);
-        
-        } else if (len > 1.2 && len < 160) {
-          ctx.strokeStyle = "#f2f8ff";
-          ctx.lineWidth = q.size;
-          ctx.beginPath();
-          ctx.moveTo(A.x - dx * 0.8, A.y - dy * 0.8);
-          ctx.lineTo(A.x, A.y);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = "#f2f8ff";
-          ctx.fillRect(A.x, A.y, q.size, q.size);
+        const v = (p - q.delay) / q.dur;
+        if (v <= 0 || v >= 1) continue;
+        const pl = plates[q.ci];
+        const u = 1 - Math.pow(1 - v, 1.8);
+        const k = fillK(fill[q.ci]);
+        // aim at the apex of the growing heap, with a little scatter
+        const tx = pl.x + Math.cos(q.ang) * q.rr * R * 0.22 * k;
+        const ty = pl.y - H * COS * k * 0.88 + Math.sin(q.ang) * q.rr * R * 0.1 * k;
+        path(q, cs[q.corner], tx, ty, u, t, A);
+
+        const alpha = clamp(Math.min(1, v * 10) * (1 - smooth(0.9, 1, v))) *
+          (0.65 + 0.35 * Math.sin(q.phase + t * 2));
+        if (alpha < 0.04) continue;
+        // tiny round coloured particles, no trails
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = q.hi ? grainColHi[q.ci] : grainCol[q.ci];
+        ctx.beginPath();
+        ctx.arc(A.x, A.y, q.size * 0.75, 0, TAU);
+        ctx.fill();
+        if (q.glint && u > 0.1 && u < 0.92) {
+          const tw = Math.max(0, Math.sin(t * 5 + q.phase * 3));
+          if (tw > 0.5) glint(A.x, A.y, 2 + tw * 4, alpha * tw);
         }
       }
-
-      // impact glow where the stream lands, flash when it bursts
-      if (S.toStream > 0.05) {
-        const gy = baseY - H * COS * sc;
-        const r = H * 0.2;
-        ctx.globalAlpha =
-          0.45 * S.toStream * fade + 0.5 * Math.sin(Math.PI * smooth(0.74, 0.86, p));
-        ctx.drawImage(sprite, cx - r, gy - r, r * 2, r * 2);
-      }
-
       ctx.globalCompositeOperation = "source-over";
 
-      if (iconA > 0.01) {
-        const r = Math.max(26, min * 0.06);
-        const bob = Math.sin(S.t * 2) * 4;
-        icon(cx - R * 1.25, baseY - H * 0.55 + bob, r, 0, iconA);
-        icon(cx + R * 1.1, baseY - H * 1.1 - bob, r, 1, iconA);
-        icon(cx + R * 0.8, baseY - H * 0.62 + bob, r * 0.85, 2, iconA);
+      // a few sparkles on each finished heap
+      plates.forEach((pl, i) => {
+        const f = fill[i];
+        if (f < 0.6) return;
+        const k = fillK(f);
+        const gy = pl.y + pl.ry * 0.06;
+        for (let s = 0; s < 4; s++) {
+          const ang = (s * 1.9 + i * 0.7) % TAU;
+          const rr = 0.2 + ((s * 0.23 + i * 0.11) % 0.55);
+          const X = Math.cos(ang) * R * rr;
+          const Y = Math.sin(ang) * R * rr;
+          const h = baseHeight(X, Y, R, H, i * 37.1);
+          const tw = Math.max(0, Math.sin(t * 3.2 + s * 2.1 + i));
+          if (tw < 0.6) continue;
+          glint(pl.x + X * k, gy + (-h * COS + Y * SIN) * k, 2 + tw * 3.5, tw * 0.9);
+        }
+      });
+
+      // labels
+      const la = smooth(0.7, 0.8, p);
+      if (la > 0.01) {
+        ctx.globalAlpha = la;
+        ctx.fillStyle = "rgba(40,50,65,.85)"; // darker text for white background
+        ctx.textAlign = "center";
+        ctx.font = `600 ${Math.max(11, Math.min(15, width * 0.012 + 6))}px system-ui, sans-serif`;
+        plates.forEach((pl, i) => ctx.fillText(POWDERS[i].name, pl.x, pl.y + pl.ry + 24));
       }
       ctx.globalAlpha = 1;
     };
@@ -604,13 +515,22 @@ export default function VideoReveal({
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      H = Math.min(height * 0.42, width * 0.3);
-      R = Math.min(width * 0.34, H * 1.45);
-      baseY = height * 0.66;
+
+      const pad = width * 0.06;
+      const slot = (width - pad * 2) / N;
+      const rx = Math.min(slot * 0.44, 120);
+      plates = POWDERS.map((_, i) => ({
+        x: pad + slot * (i + 0.5),
+        y: height * 0.64,
+        rx,
+        ry: rx * SIN * 1.15,
+      }));
+      R = rx * 0.6;
+      H = R * 0.95;
     };
 
     const rebuild = () => {
-      tex = buildMound(R, H, ts);
+      heaps = POWDERS.map((pw, i) => buildHeap(R, H, ts, pw.rgb, i * 37.1));
       draw();
     };
 
@@ -618,7 +538,7 @@ export default function VideoReveal({
       measure();
       draw();
       clearTimeout(rebuildTimer);
-      rebuildTimer = setTimeout(rebuild, tex ? 200 : 0);
+      rebuildTimer = setTimeout(rebuild, heaps.length ? 200 : 0);
     };
 
     measure();
@@ -642,12 +562,12 @@ export default function VideoReveal({
   }, [videoSrc]);
 
   return (
-   <section
-  ref={sectionRef}
-  aria-label="Chemical powder scroll reveal"
-  className={`relative w-full bg-[#04101f] ${className}`}
-  style={{ height: `${totalVh + 100}vh` }}
->
+    <section
+      ref={sectionRef}
+      aria-label="Coloured powder scroll reveal"
+      className={`relative w-full bg-white ${className}`}
+      style={{ height: `${totalVh + 100}vh` }}
+    >
       <div
         ref={stageRef}
         className="sticky top-0 h-screen min-h-[560px] w-full overflow-hidden"
@@ -664,25 +584,21 @@ export default function VideoReveal({
           playsInline
           preload="auto"
         />
-
-        {!reduce && (
-          <>
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                opacity: backdropOpacity,
-                background:
-                  "radial-gradient(ellipse at 50% 55%, #0c2a4a 0%, #061a31 45%, #030b17 100%)",
-              }}
-            />
-            <canvas
-              ref={canvasRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20"
-            />
-          </>
-        )}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: reduce ? 0.72 : backdropOpacity,
+            background:
+              "radial-gradient(ellipse at 50% 55%, #ffffff 0%, #f5f7fa 45%, #eef1f5 100%)",
+          }}
+        />
+        <motion.canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20"
+          style={{ opacity: reduce ? 1 : canvasOpacity }}
+        />
       </div>
     </section>
   );
