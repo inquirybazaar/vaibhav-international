@@ -230,7 +230,7 @@ export default function ProductCatalogue() {
           <p className="mt-2 text-[14px] leading-[1.75] text-[#52627e]">
             {activeCategory
               ? activeCategory.blurb
-              : "Rutile titanium dioxide, road-marking materials and machines, glass beads, hydrocarbon resins, stearates, starch and industrial chemicals – ask us about any of our 280+ raw materials."}
+              : "Titanium dioxide, pigments, carbon black, dyes and industrial chemical powders."}
           </p>
         </div>
 
@@ -289,7 +289,7 @@ export default function ProductCatalogue() {
         <div className="mt-6 rounded-[18px] border border-dashed border-[#b9cbe4] bg-white p-10 text-center">
           <p className="text-[16px] font-bold text-[#101d3d]">No products match your search.</p>
           <p className="mt-1 text-[13px] text-[#687792]">
-            We supply 280+ raw materials – contact us and we will source it for you.
+            Contact us with your requirement.
           </p>
           <button
             type="button"

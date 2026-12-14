@@ -29,7 +29,7 @@ export const metadata = {
     template: "%s | Vaibhav International",
   },
   description:
-    "Vaibhav International – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
+    "Vaibhav International is a New Delhi manufacturer of titanium dioxide, pigment powders, carbon black and industrial chemicals.",
   openGraph: {
     siteName: "Vaibhav International",
     type: "website",

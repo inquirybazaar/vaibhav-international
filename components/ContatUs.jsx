@@ -5,27 +5,25 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
-  Clock,
   Loader2,
   Mail,
   MapPin,
   MessageSquare,
   Phone,
 } from "lucide-react";
+import { company } from "@/lib/company";
 import { categories } from "@/lib/products";
 
 const CONTACT = {
   phone: "+91 82873 26940",
   email: "vaibhavinternational@gmail.com",
-  address: "Vaibhav International, Motilal Road, Block B, Adarsh Nagar, New Delhi, Delhi 110033, India",
-  hours: "Mon – Sat, 9:30 AM – 6:30 PM",
+  address: company.address,
 };
 
 const INFO = [
   { icon: Phone, label: "Call us", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
   { icon: Mail, label: "Email us", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   { icon: MapPin, label: "Visit us", value: CONTACT.address },
-  { icon: Clock, label: "Working hours", value: CONTACT.hours },
 ];
 
 const EMPTY = { name: "", email: "", phone: "", company: "", product: "", message: "" };

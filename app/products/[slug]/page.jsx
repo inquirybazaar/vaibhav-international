@@ -35,7 +35,7 @@ export default function ProductPage({ params }) {
             eyebrow="Chemicals & Materials"
             title={product.name}
             highlight=""
-            description="Titanium dioxide, road-marking materials, resins, stearates and more – ISO-certified supply for paint, plastics, adhesives, rubber and infrastructure."
+            description="Titanium dioxide, pigment powders, carbon black, minerals and industrial chemicals."
             bannerImage="/images/hero_1.webp"
           />
     <ProductDetail product={product} related={getRelatedProducts(product, 4)} />

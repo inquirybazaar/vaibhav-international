@@ -121,8 +121,8 @@ export default function Navbar() {
                 aria-expanded={l.dropdown ? mega : undefined}
                 className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
                   highlighted
-                    ? "text-gold-bright"
-                    : "text-gold-deep hover:text-gold-bright"
+                    ? "text-black/90"
+                    : "text-black/90 hover:text-black/50"
                 }`}
               >
                 {l.label}

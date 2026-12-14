@@ -601,7 +601,7 @@ export default function ProductDetail({ product, related = [] }) {
           </div>
         </section>
 
-        {/* why Guruji Colours */}
+        {/* why buy from us */}
         <section className="relative mt-14 overflow-hidden rounded-[26px] bg-[linear-gradient(145deg,#0a3aa8,#0b5bf5_62%,#2f6bff)] px-6 py-10 text-white shadow-[0_34px_70px_-28px_rgba(11,91,245,0.75)] sm:px-10">
           <Molecule
             delay={-5}

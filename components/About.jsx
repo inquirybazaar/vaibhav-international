@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, Award, Leaf, ShieldCheck, UserCheck } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import Img from "@/components/ui/Img";
-import { company, yearsInBusiness } from "@/lib/company";
+import { company } from "@/lib/company";
 
 const features = [
-  { icon: ShieldCheck, title: "50+", text: "TiO₂ grades with listed prices" },
-  { icon: Leaf, title: "4.2★", text: "from Google reviews" },
-  { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
+  { icon: ShieldCheck, title: "2022", text: "GST registered in January" },
+  { icon: Leaf, title: "Exports", text: "UK, South Africa, USA and more" },
+  { icon: UserCheck, title: "MSME", text: "Udyam registered business" },
 ];
 
 const IMG_MAIN = "/base_hero_banner_.webp";
@@ -149,11 +149,11 @@ export default function About() {
                   <Award className="h-6 w-6" />
                 </span>
                 <div>
-                  <p className="font-serif text-[34px] font-semibold leading-none text-brand-900">{yearsInBusiness()}+</p>
+                  <p className="font-serif text-[34px] font-semibold leading-none text-brand-900">{company.gstSince}</p>
                   <p className="mt-1 text-[12px] leading-tight text-brand-900/80">
-                    Years of
+                    GST
                     <br />
-                    Excellence
+                    Registered
                   </p>
                 </div>
               </motion.div>
@@ -167,9 +167,9 @@ export default function About() {
             About <span className="text-brand-600"> {company.name}</span>
           </h2>
           <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8">
-            <strong className="font-bold">{company.name}</strong> Enterprises is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state.
+            <strong className="font-bold">{company.name}</strong> is a manufacturer based in Rithala, New Delhi. Our products include titanium dioxide, OB1 optical brightener powder, pigment powder, carbon black, dolomite and calcite powder, and ethylene vinyl acetate.
           </p>
-<p className="font-medium leading-[1.7]">Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates</p>
+<p className="font-medium leading-[1.7]">We are a proprietorship firm with up to 10 people and an annual turnover of {company.turnover}. Besides manufacturing, we work in wholesale and retail supply, with export markets including the UK, South Africa and the USA.</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {features.map((f, i) => {
               const Icon = f.icon;

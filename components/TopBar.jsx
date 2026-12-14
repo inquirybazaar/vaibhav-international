@@ -32,7 +32,7 @@ const textCls = "overflow-hidden text-ellipsis whitespace-nowrap";
 
 export default function TopBar() {
   return (
-    <div className="relative z-[31] bg-[#154f7b] text-[0.82rem] font-semibold text-white max-[720px]:text-[0.74rem]">
+    <div className="relative z-[31] bg-black/90 text-[0.82rem] font-semibold text-white max-[720px]:text-[0.74rem]">
       <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:gap-3 max-[720px]:px-3">
         {/* Left: GST */}
         <span className="shrink-0 whitespace-nowrap">GST: {company.gst}</span>

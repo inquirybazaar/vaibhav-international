@@ -24,7 +24,7 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       >
-        <source src="/Titanium_Dioxide_Complete_Video.mp4" type="video/mp4" />
+        <source src="/Corporate_video_for_supplier_c456e373.mp4" type="video/mp4" />
       </video>
 
       {/* Soft centered overlay so the text stays readable */}

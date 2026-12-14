@@ -15,21 +15,33 @@ import {
 } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { categories } from "@/lib/products";
-import { company, industries, yearsInBusiness } from "@/lib/company";
+import { company } from "@/lib/company";
 import VisionMission from "@/components/VisionMission";
 import CTA from "@/components/CTA";
 import Story from "@/components/Story";
 
 export const metadata = {
   title: "About Us",
-  description: `${company.name} is an ISO-certified chemical solutions supplier operating since ${company.founded} – titanium dioxide, resins, stearates, glass beads, road marking materials and 280+ raw materials.`,
+  description: "Vaibhav International is a New Delhi manufacturer of titanium dioxide, pigment powders, carbon black and industrial chemicals.",
 };
 
 const stats = [
-  { icon: CalendarDays, value: `${yearsInBusiness()}+`, label: "Years of Experience" },
-  { icon: FlaskConical, value: "280+", label: "Raw Materials" },
-  { icon: Users, value: `${industries.length}`, label: "Industries Served" },
-  { icon: Layers, value: `${categories.length}`, label: "Core Product Categories" },
+  { icon: Factory, value: company.natureOfBusiness, label: "Nature of Business" },
+  { icon: CalendarDays, value: company.gstSince, label: "GST Registered" },
+  { icon: Users, value: company.employees, label: "Employees" },
+  { icon: Layers, value: company.turnover, label: "Annual Turnover" },
+];
+
+const facts = [
+  ["Legal status", company.legalStatus],
+  ["CEO", company.ceo],
+  ["Owner", company.owner],
+  ["GST number", company.gst],
+  ["GST registration date", company.gstDate],
+  ["Udyam number", company.udyam],
+  ["Additional business", "Wholesale, retail, office / sale office, warehouse / depot, supply of services"],
+  ["Export markets", company.exportMarkets],
+  ["Address", company.address],
 ];
 const offerIcons = [
   FlaskConical,
@@ -46,17 +58,17 @@ const values = [
   {
     icon: ShieldCheck,
     title: "Quality first",
-    text: "ISO-certified processes and carefully sourced grades keep performance consistent from one order to the next.",
+    text: "Carefully sourced grades, matched to your application.",
   },
   {
     icon: FlaskConical,
     title: "Wide range, one supplier",
-    text: "Pigments, resins, stearates, glass beads, road-marking paint and machines – sourced and supplied together.",
+    text: "Titanium dioxide, pigments, carbon black, minerals and polymer additives from one supplier.",
   },
   {
     icon: Handshake,
     title: "Built on trust",
-    text: "Long-term relationships with manufacturers across paint, plastics, adhesives, rubber and infrastructure.",
+    text: "A GST and Udyam registered business based in Rohini, New Delhi.",
   },
   {
     icon: Headphones,
@@ -85,7 +97,7 @@ export default function AboutPage() {
         eyebrow="Who we are"
         title="About"
         highlight="Us"
-        description="Delivering quality, driving innovation and building trust – chemical solutions for industry, supplied from New Delhi since 2004."
+        description="Delivering quality, driving innovation and building trust – chemical solutions for industry, supplied from New Delhi."
         bannerImage="/about_banner_t.webp"
       />
 
@@ -102,21 +114,18 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.035em] text-[#102044] sm:text-[38px]">
-              Chemical solutions,{" "}
-              <span className="text-[#154f7b]">backed by people who care</span>
+              Manufacturer based in{" "}
+              <span className="text-[#154f7b]">Rithala, New Delhi</span>
             </h2>
             <div className="mt-5 space-y-4 text-[16px] leading-[1.8] text-[#52627e] sm:text-[17px]">
               <p className="font-medium leading-[1.7]">
-                {company.name} is a global chemical solutions supplier of specialty chemicals, industrial
-                minerals, performance additives and customised raw materials. Operating since {company.founded}, we are
-                an ISO-certified company serving customers across paint, ink and coating, plastics, adhesives,
-                rubber, ceramics, water treatment and road construction.
+                {company.name} is a manufacturer based in Rithala, New Delhi. Our products include
+                titanium dioxide (rutile and anatase), OB1 optical brightener powder, pigment powder, carbon black,
+                dolomite and calcite powder, and ethylene vinyl acetate.
               </p>
               <p className="font-medium leading-[1.7]">
-                Our range includes rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, starch,
-                thermoplastic road-marking paint and road-marking machines – with 280+ raw materials available in
-                total. We focus on matching each customer with the right grade, volume and price, and standing
-                behind every order.
+                We are a proprietorship firm, GST registered since {company.gstDate}, and our export markets include the
+                {" "}{company.exportMarkets.replace(" and more", "")} and others.
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -148,6 +157,21 @@ export default function AboutPage() {
               <Icon size={22} className="mx-auto text-[#154f7b]" />
               <dd className="mt-3 text-[30px] font-extrabold tracking-[-0.03em] text-[#0c2452]">{value}</dd>
               <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8794aa]">{label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Company facts */}
+      <section className="mx-auto max-w-[1440px] px-5 pt-14 sm:px-8 lg:px-10">
+        <h2 className="mb-5 text-[28px] font-extrabold tracking-[-0.035em] text-[#102044] sm:text-[34px]">
+          Company facts
+        </h2>
+        <dl className="grid gap-x-10 rounded-[18px] border border-[#dce6f2] bg-white px-6 py-2 md:grid-cols-2">
+          {facts.map(([label, value]) => (
+            <div key={label} className="border-b border-[#e6eef9] py-4">
+              <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8794aa]">{label}</dt>
+              <dd className="mt-1 break-words text-[15px] font-semibold text-[#101d3d]">{value}</dd>
             </div>
           ))}
         </dl>
@@ -202,7 +226,7 @@ export default function AboutPage() {
       </h2>
     </div>
     <p className="max-w-md text-[16px] leading-[1.7] text-[#687792] font-medium leading-[1.7]" >
-      Pigments, resins, stearates, glass beads, road-marking materials and machines –
+      Titanium dioxide, pigments, carbon black, minerals and polymers –
       matched to your grade, volume and price.
     </p>
   </div>
@@ -237,7 +261,7 @@ export default function AboutPage() {
 
       <div className="absolute inset-x-0 bottom-0 p-5">
         <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-          280+ raw materials
+          Our product range
         </span>
         <h3 className="mt-2.5 max-w-xs text-[20px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[22px]">
           One supplier for every grade you need

@@ -9,30 +9,30 @@ const FALLBACK_IMG = "/images/hero.webp";
 
 const timeline = [
   {
-    year: "2004",
-    title: "The Beginning",
-    text: "Began operating in New Delhi (as Surya Min Chem), supplying industrial chemicals and minerals to Indian industry.",
+    year: "2022",
+    title: "GST Registered",
+    text: "Registered for GST on 15 January 2022 as a proprietorship firm in New Delhi.",
     icon: Rocket,
     image: "/images/hero_1.webp",
   },
   {
     year: "TiO\u2082",
-    title: "Pigment Specialists",
-    text: "A deep range of rutile titanium dioxide grades from leading global and Chinese producers.",
+    title: "Titanium Dioxide",
+    text: "Rutile and anatase grades, including R996 Lomon and Kronos 2220.",
     icon: Factory,
     image: "/all_products_2.webp",
   },
   {
-    year: "Roads",
-    title: "Road Marking Solutions",
-    text: "Thermoplastic paint, glass beads, hydrocarbon resins and marking machines for infrastructure projects.",
+    year: "More",
+    title: "Pigments & Chemicals",
+    text: "OB1 optical brightener, carbon black, dolomite and calcite powder, and ethylene vinyl acetate.",
     icon: Settings,
     image: "/images/why.webp",
   },
   {
-    year: "280+",
-    title: "A Full Raw-Material Partner",
-    text: "ISO-certified supply of 280+ raw materials across 15 industries.",
+    year: "Global",
+    title: "Export Markets",
+    text: "Exporting to the UK, South Africa, the USA and more.",
     icon: Handshake,
     image: "/images/fp.webp",
   },
@@ -576,7 +576,7 @@ export default function Story() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand/60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
               </span>
-              Our Story · Since 2004
+              Our Story
             </motion.span>
 
             <h1 className="mt-5 text-[42px] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-[54px] lg:text-[58px] xl:text-[72px]">
@@ -618,8 +618,8 @@ export default function Story() {
               transition={{ delay: 0.25 }}
               className="mt-4 max-w-[400px] text-[15px] leading-relaxed text-ink/70"
             >
-              Operating since 2004, Vaibhav International has grown into an ISO-certified supplier of 280+ raw
-              materials, driven by quality, reliability and customer success.
+              Vaibhav International is a manufacturer in New Delhi supplying titanium dioxide, pigments
+              and industrial chemicals.
             </motion.p>
             <Magnetic className="mt-6">
               <a href="/about#story" className="btn-outline !px-5 !py-2 !text-[13px] !font-bold">
