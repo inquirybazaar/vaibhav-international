@@ -148,11 +148,11 @@ export default function WhyChoose() {
                 <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
                 <Link
                   href="/products"
-                  className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-6 pr-2 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
+                  className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-gold py-2 pl-6 pr-2 text-[14px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105"
                 >
                   Explore Our Products
 
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition-transform group-hover:translate-x-1">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep transition-transform group-hover:translate-x-1">
                     <ArrowRight size={19} />
                   </span>
                 </Link>
@@ -257,7 +257,7 @@ export default function WhyChoose() {
                   }}
                   className={`group relative flex min-h-[100px] cursor-pointer items-center gap-4 overflow-hidden rounded-[23px] border p-4 sm:gap-5 sm:px-5 sm:py-4 ${
                     isActive
-                      ? "border-[#d6b65f] bg-gradient-to-r from-[#0a2a63] via-[#0f3d92] to-[#1a56c2] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
+                      ? "border-[#d6b65f] bg-gold text-gold-ink shadow-[0_15px_35px_rgba(176,125,36,0.3)]"
                       : "border-[#dbe6f5] bg-white text-[#12295a] shadow-[0_8px_24px_rgba(40,90,180,0.14)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.22)]"
                   }`}
                 >
@@ -274,7 +274,7 @@ export default function WhyChoose() {
                   <div
                     className={`relative z-10 flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full transition-colors ${
                       isActive
-                        ? "border border-white/20 bg-white/10 text-white"
+                        ? "border border-white/50 bg-white/40 text-gold-ink"
                         : "bg-[#e3ecf9] text-[#1b4fb0]"
                     }`}
                   >
@@ -288,13 +288,13 @@ export default function WhyChoose() {
 
                     <div
                       className={`mt-2 h-px w-10 ${
-                        isActive ? "bg-[#d7bd73]" : "bg-[#d0b875]"
+                        isActive ? "bg-gold-ink" : "bg-[#d0b875]"
                       }`}
                     />
 
                     <p
                       className={`mt-2 max-w-[240px] text-[12px] leading-[1.45] sm:text-[13px] ${
-                        isActive ? "text-white/85" : "text-[#5b6b85]"
+                        isActive ? "text-gold-ink" : "text-[#5b6b85]"
                       }`}
                     >
                       {item.description}
@@ -304,8 +304,8 @@ export default function WhyChoose() {
                   <div
                     className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                       isActive
-                        ? "border-white/70 bg-white text-[#0a2e6e]"
-                        : "border-[#bcd0ec] bg-white text-[#1b4fb0] group-hover:border-[#1b4fb0] group-hover:bg-[#1b4fb0] group-hover:text-white"
+                        ? "border-white/70 bg-white text-gold-deep"
+                        : "border-[#bcd0ec] bg-white text-gold-deep group-hover:border-gold group-hover:bg-gold group-hover:text-gold-ink"
                     }`}
                   >
                     <ArrowRight

@@ -88,12 +88,12 @@ function CatCard({ c, active = false }) {
       <div
         style={{ height: FOOTER }}
         className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
-          active ? "bg-[#0e3a5d]" : "bg-[#eef6fd]"
+          active ? "bg-gold" : "bg-[#eef6fd]"
         }`}
       >
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-            active ? "bg-[#d8b568] text-[#0e3a5d]" : "bg-white text-[#1a68a0]"
+            active ? "bg-white text-gold-deep" : "bg-white text-[#1a68a0]"
           }`}
         >
           <Icon className="h-[19px] w-[19px]" strokeWidth={1.6} />
@@ -102,14 +102,14 @@ function CatCard({ c, active = false }) {
         <div className="min-w-0 flex-1">
           <p
             className={`line-clamp-2 text-[14.5px] font-semibold leading-[1.2] ${
-              active ? "text-white" : "text-[#0e3a5d]"
+              active ? "text-gold-ink" : "text-[#0e3a5d]"
             }`}
           >
             {c.title}
           </p>
           <p
             className={`mt-1 line-clamp-2 text-[12px] leading-[1.35] ${
-              active ? "text-white/75" : "text-[#52667d]"
+              active ? "text-gold-ink/80" : "text-[#52667d]"
             }`}
           >
             {c.desc}
@@ -118,7 +118,7 @@ function CatCard({ c, active = false }) {
 
         <span
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:translate-x-0.5 ${
-            active ? "bg-white text-[#1a68a0]" : "bg-[#1a68a0] text-white"
+            active ? "bg-white text-gold-deep" : "bg-gold text-gold-ink"
           }`}
         >
           <ArrowRight className="h-[17px] w-[17px]" strokeWidth={1.8} />
@@ -254,10 +254,10 @@ export default function FeaturedProduct() {
 
           <Link
             href="/products?category=titanium-dioxide"
-            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-brand-800 py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
+            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-gold py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-gold-ink shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
           >
             View All Products
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0e3a5d] transition group-hover:translate-x-0.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
               <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
             </span>
           </Link>
@@ -318,7 +318,7 @@ export default function FeaturedProduct() {
             <button
               aria-label="Next product"
               onClick={() => go(1)}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#1a68a0]/15 bg-white text-[#0e3a5d] shadow-[0_12px_28px_-10px_rgba(14,58,93,0.4)] transition hover:scale-105 hover:bg-[#1a68a0] hover:text-white"
+              className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-deep shadow-[0_12px_28px_-10px_rgba(14,58,93,0.4)] transition hover:scale-105 hover:bg-gold hover:text-gold-ink"
             >
               <ChevronRight className="h-5 w-5" strokeWidth={2} />
             </button>
@@ -330,7 +330,7 @@ export default function FeaturedProduct() {
                   aria-label={`Show ${c.title}`}
                   onClick={() => setActive(i)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    i === active ? "w-9 bg-[#0e3a5d]" : "w-7 bg-[#cfe3f5] hover:bg-[#8fbbe0]"
+                    i === active ? "w-9 bg-gold" : "w-7 bg-[#efe0bb] hover:bg-[#e0c583]"
                   }`}
                 />
               ))}
@@ -370,7 +370,7 @@ export default function FeaturedProduct() {
                 >
                   <span
                     className={`block h-2 rounded-full transition-all duration-300 ${
-                      i === active ? "w-7 bg-[#0e3a5d]" : "w-2 bg-[#cfe3f5]"
+                      i === active ? "w-7 bg-gold" : "w-2 bg-[#efe0bb]"
                     }`}
                   />
                 </button>

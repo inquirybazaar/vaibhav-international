@@ -103,7 +103,7 @@ export default function QuoteModal({ open, onClose, product }) {
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-3 top-3 z-20 rounded-full bg-white/80 p-2 text-ink backdrop-blur transition hover:bg-brand-50 hover:text-brand lg:right-4 lg:top-4"
+              className="absolute right-3 top-3 z-20 rounded-full bg-white/80 p-2 text-ink backdrop-blur transition hover:bg-gold-soft hover:text-gold-deep lg:right-4 lg:top-4"
             >
               <X size={20} />
             </button>

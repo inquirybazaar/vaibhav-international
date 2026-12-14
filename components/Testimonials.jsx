@@ -268,7 +268,7 @@ export default function Testimonials() {
                 pauseForUser();
                 goPrev();
               }}
-              className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-gold-deep shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105 hover:bg-gold hover:text-gold-ink"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -278,7 +278,7 @@ export default function Testimonials() {
                 pauseForUser();
                 goNext();
               }}
-              className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-gold-deep shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105 hover:bg-gold hover:text-gold-ink"
             >
               <ArrowRight className="h-5 w-5" />
             </button>

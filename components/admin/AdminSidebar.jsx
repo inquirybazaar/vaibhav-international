@@ -49,7 +49,7 @@ function Content({ pathname, onNavigate }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`${base} ${active ? "bg-brand-500 text-white shadow-[0_10px_24px_rgba(62,161,224,0.35)]" : idle}`}
+              className={`${base} ${active ? "bg-gold text-gold-ink shadow-[0_10px_24px_rgba(176,125,36,0.35)]" : idle}`}
             >
               <Icon size={20} strokeWidth={2} />
               {label}

@@ -121,8 +121,8 @@ export default function Navbar() {
                 aria-expanded={l.dropdown ? mega : undefined}
                 className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
                   highlighted
-                    ? "text-[#0866f5]"
-                    : "text-[#0f2a44] hover:text-[#0866f5]"
+                    ? "text-gold-bright"
+                    : "text-gold-deep hover:text-gold-bright"
                 }`}
               >
                 {l.label}
@@ -139,7 +139,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-underline"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-[#0866f5] to-[#4C8DFF]"
+                    className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gold"
                   />
                 )}
               </Link>
@@ -157,7 +157,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-gold px-6 py-3 text-[14px] font-semibold text-gold-ink shadow-lg transition-colors hover:brightness-105 sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
@@ -168,7 +168,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="rounded-lg p-2 text-[#0f2a44] lg:hidden"
+            className="rounded-lg p-2 text-gold-deep lg:hidden"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -212,11 +212,11 @@ export default function Navbar() {
                             onFocus={() => setActiveCat(category.slug)}
                             className={`flex items-center gap-3 rounded-xl p-2.5 transition ${
                               active
-                                ? "bg-white text-[#154f7b] shadow-md ring-2 ring-[#8fd0f7]"
-                                : "bg-white text-[#154f7b] hover:bg-[#e8f2fb]"
+                                ? "bg-white text-gold-deep shadow-md ring-2 ring-gold"
+                                : "bg-white text-gold-deep hover:bg-gold-soft"
                             }`}
                           >
-                            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-[#154f7b]/40">
+                            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-gold-deep/40">
                               {category.image ? (
                                 <img
                                   src={category.image}
@@ -233,14 +233,14 @@ export default function Navbar() {
                               <span className="block text-[14.5px] font-bold leading-snug">
                                 {category.name}
                               </span>
-                              <span className="block text-[12px] text-[#154f7b]/55">
+                              <span className="block text-[12px] text-gold-deep/80">
                                 {category.count} Products
                               </span>
                             </span>
 
                             <ArrowRight
                               className={`h-4 w-4 shrink-0 ${
-                                active ? "text-[#0866f5]" : "text-[#154f7b]/40"
+                                active ? "text-gold-bright" : "text-gold-deep/40"
                               }`}
                             />
                           </Link>
@@ -286,9 +286,9 @@ export default function Navbar() {
                         <Link
                           href={productHref(product)}
                           onClick={() => setMega(false)}
-                          className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-[#8fd0f7] hover:shadow-md"
+                          className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-gold hover:shadow-md"
                         >
-                          <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-[#154f7b]/30">
+                          <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-gold-deep/30">
                             {product.image ? (
                               <img
                                 src={product.image}
@@ -302,13 +302,13 @@ export default function Navbar() {
                           </span>
 
                           <span className="min-w-0">
-                            <span className="block text-[11px] font-extrabold tracking-wider text-[#0866f5]">
+                            <span className="block text-[11px] font-extrabold tracking-wider text-gold-bright">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span className="block text-[14px] font-semibold leading-snug text-[#154f7b]">
+                            <span className="block text-[14px] font-semibold leading-snug text-gold-deep">
                               {product.title}
                             </span>
-                            <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-[#154f7b]/60 group-hover:text-[#0866f5]">
+                            <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-gold-deep/80 group-hover:text-gold-bright">
                               View Product
                               <ArrowRight className="h-3 w-3" />
                             </span>
@@ -356,13 +356,13 @@ export default function Navbar() {
                         aria-current={current ? "page" : undefined}
                         className={`flex flex-1 items-center justify-between rounded-lg px-3 py-3 text-base font-semibold ${
                           current
-                            ? "bg-[#e8f2fb] text-[#0866f5]"
-                            : "text-[#0f2a44] hover:bg-[#f3f8fd] hover:text-[#0866f5]"
+                            ? "bg-gold-soft text-gold-deep"
+                            : "text-gold-deep hover:bg-gold-soft"
                         }`}
                       >
                         {l.label}
                         {current && (
-                          <span className="h-2 w-2 rounded-full bg-[#0866f5]" />
+                          <span className="h-2 w-2 rounded-full bg-gold" />
                         )}
                       </Link>
 
@@ -372,7 +372,7 @@ export default function Navbar() {
                           aria-label="Show categories"
                           aria-expanded={mobileProducts}
                           onClick={() => setMobileProducts(!mobileProducts)}
-                          className="p-3 text-[#0f2a44]"
+                          className="p-3 text-gold-deep"
                         >
                           <ChevronDown
                             className={`h-5 w-5 transition-transform ${
@@ -390,10 +390,10 @@ export default function Navbar() {
                             key={category.slug}
                             href={categoryHref(category)}
                             onClick={() => setOpen(false)}
-                            className="block py-2 text-[14px] text-[#0f2a44]/80 hover:text-[#0866f5]"
+                            className="block py-2 text-[14px] text-gold-deep hover:text-gold-bright"
                           >
                             {category.name}{" "}
-                            <span className="text-[#0f2a44]/50">
+                            <span className="text-gold-deep/70">
                               ({category.count})
                             </span>
                           </Link>
@@ -410,7 +410,7 @@ export default function Navbar() {
                   setOpen(false);
                   setQuoteOpen(true);
                 }}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-base font-semibold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-base font-semibold text-gold-ink"
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />

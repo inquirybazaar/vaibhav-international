@@ -51,7 +51,7 @@ export default function ProductCard({ product }) {
           <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row sm:items-center">
             <Link
               href={`/products/${product.slug}`}
-              className="inline-flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#0a2e6e] px-3 text-[12px] font-bold text-white transition-colors hover:bg-[#123f91] sm:flex-1"
+              className="inline-flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-gold px-3 text-[12px] font-bold text-gold-ink transition-colors hover:brightness-105 sm:flex-1"
             >
               View details <ArrowRight size={14} className="shrink-0" />
             </Link>
@@ -59,7 +59,7 @@ export default function ProductCard({ product }) {
               type="button"
               onClick={() => setQuoteOpen(true)}
               aria-label={`Get a quote for ${product.name}`}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#b9cbe4] bg-white px-3 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:bg-[#f2f7ff] sm:w-auto"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-gold bg-white px-3 text-[12px] font-bold text-gold-deep transition-all hover:border-gold-bright hover:bg-gold-soft sm:w-auto"
             >
               <MessageCircle size={14} className="shrink-0" /> Quote
             </button>

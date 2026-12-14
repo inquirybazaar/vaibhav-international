@@ -253,17 +253,17 @@ export default function ProductDetail({ product, related = [] }) {
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-[#687792]"
         >
-          <Link href="/" className="hover:text-[#154f7b]">
+          <Link href="/" className="hover:text-gold-deep">
             Home
           </Link>
           <ChevronRight size={14} />
-          <Link href="/products" className="hover:text-[#154f7b]">
+          <Link href="/products" className="hover:text-gold-deep">
             Products
           </Link>
           <ChevronRight size={14} />
           <Link
             href={`/products?category=${product.category}`}
-            className="hover:text-[#154f7b]"
+            className="hover:text-gold-deep"
           >
             {product.categoryLabel}
           </Link>
@@ -288,8 +288,8 @@ export default function ProductDetail({ product, related = [] }) {
                     aria-label={`View image ${i + 1}`}
                     className={`aspect-square overflow-hidden rounded-xl border bg-white p-2 transition-all ${
                       activeImage === i
-                        ? "border-[#154f7b] ring-2 ring-[#154f7b]/25"
-                        : "border-[#dce6f2] hover:border-[#154f7b]/50"
+                        ? "border-gold ring-2 ring-gold/40"
+                        : "border-[#dce6f2] hover:border-gold"
                     }`}
                   >
                     <img src={img} alt="" className="h-full w-full object-contain" />
@@ -352,7 +352,7 @@ export default function ProductDetail({ product, related = [] }) {
   <button
     type="button"
     onClick={openQuote}
-    className="col-span-2 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0a2e6e] px-6 text-[14.5px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
+    className="col-span-2 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gold px-6 text-[14.5px] font-bold text-gold-ink shadow-soft transition-colors hover:brightness-105"
   >
     Get a Quote <ArrowRight size={16} />
   </button>
@@ -406,7 +406,7 @@ export default function ProductDetail({ product, related = [] }) {
                       key={u}
                       className="group flex items-center gap-3 rounded-[14px] border border-[#dce6f2] bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-[#154f7b]/40 hover:shadow-[0_12px_24px_rgba(20,75,150,0.1)]"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-[13px] font-extrabold text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-[13px] font-extrabold text-[#154f7b] transition-colors group-hover:bg-gold group-hover:text-gold-ink">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 text-[14.5px] font-bold leading-snug text-[#18315b]">
@@ -433,8 +433,8 @@ export default function ProductDetail({ product, related = [] }) {
                 aria-current={activeSection === s.id ? "location" : undefined}
                 className={`rounded-full px-4 py-2 text-[14px] font-bold transition-colors ${
                   activeSection === s.id
-                    ? "bg-[#154f7b] text-white"
-                    : "text-[#52627e] hover:bg-white hover:text-[#154f7b]"
+                    ? "bg-gold text-gold-ink"
+                    : "text-[#52627e] hover:bg-white hover:text-gold-deep"
                 }`}
               >
                 {s.label}
@@ -485,7 +485,7 @@ export default function ProductDetail({ product, related = [] }) {
                     key={text}
                     className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#f8fbff]"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b] transition-colors group-hover:bg-gold group-hover:text-gold-ink">
                       <Icon size={20} strokeWidth={2} />
                     </span>
                     <span className="text-[15px] font-semibold leading-snug text-[#18315b]">
@@ -502,7 +502,7 @@ export default function ProductDetail({ product, related = [] }) {
                 <button
                   type="button"
                   onClick={openQuote}
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#154f7b] transition-colors hover:text-[#0a2e6e]"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-gold-deep transition-colors hover:text-gold-bright"
                 >
                   Get a quote <ArrowRight size={15} />
                 </button>
@@ -523,7 +523,7 @@ export default function ProductDetail({ product, related = [] }) {
                 key={u}
                 className="group relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white p-5 transition-all hover:-translate-y-1 hover:border-[#154f7b]/40 hover:shadow-[0_18px_36px_rgba(20,75,150,0.12)]"
               >
-                <span className="text-[36px] font-black leading-none text-[#154f7b]/15 transition-colors group-hover:text-[#154f7b]/30">
+                <span className="text-[36px] font-black leading-none text-[#154f7b]/15 transition-colors group-hover:text-gold-deep/30">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <p className="mt-3 text-[16px] font-extrabold leading-snug text-[#102044]">
@@ -719,7 +719,7 @@ export default function ProductDetail({ product, related = [] }) {
           <button
             type="button"
             onClick={openQuote}
-            className="relative inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-full bg-[#0a2e6e] px-7 text-[15px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
+            className="relative inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-full bg-gold px-7 text-[15px] font-bold text-gold-ink shadow-soft transition-colors hover:brightness-105"
           >
             Get a Quote <ArrowRight size={17} />
           </button>

@@ -105,21 +105,21 @@ function CategorySheet({ open, onClose, value, onSelect, options }) {
                       onClick={() => onSelect(c.id)}
                       aria-pressed={on}
                       className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-3.5 text-left transition ${
-                        on ? "bg-[#0a2e6e] text-white" : "text-[#18315b] active:bg-[#f0f6fe]"
+                        on ? "bg-gold text-gold-ink" : "text-[#18315b] active:bg-gold-soft"
                       }`}
                     >
-                      <Icon size={17} className={on ? "text-white" : "text-[#154f7b]"} />
+                      <Icon size={17} className={on ? "text-gold-ink" : "text-gold-deep"} />
                       <span className="flex-1 text-[15px] font-bold">{c.label}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
-                          on ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#154f7b]"
+                          on ? "bg-white/50 text-gold-ink" : "bg-[#eaf2ff] text-[#154f7b]"
                         }`}
                       >
                         {c.count}
                       </span>
                       <span
                         className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
-                          on ? "border-white bg-white text-[#0a2e6e]" : "border-[#c5d4e8]"
+                          on ? "border-gold-ink bg-white text-gold-ink" : "border-[#c5d4e8]"
                         }`}
                       >
                         {on && <Check size={12} strokeWidth={3} />}
@@ -203,15 +203,15 @@ export default function ProductCatalogue() {
               onClick={() => setCategory(c.id)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-bold transition-all ${
                 isActive
-                  ? "border-[#0a2e6e] bg-[#0a2e6e] text-white shadow-[0_10px_24px_rgba(10,46,110,0.25)]"
-                  : "border-[#cfdcee] bg-white text-[#18315b] hover:border-[#154f7b] hover:text-[#154f7b]"
+                  ? "border-gold bg-gold text-gold-ink shadow-[0_10px_24px_rgba(176,125,36,0.3)]"
+                  : "border-[#cfdcee] bg-white text-[#18315b] hover:border-gold hover:text-gold-deep"
               }`}
             >
               <Icon size={15} />
               {c.label}
               <span
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
-                  isActive ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#154f7b]"
+                  isActive ? "bg-white/50 text-gold-ink" : "bg-[#eaf2ff] text-[#154f7b]"
                 }`}
               >
                 {c.count}
@@ -243,7 +243,7 @@ export default function ProductCatalogue() {
             aria-expanded={sheetOpen}
             className={`flex h-11 min-w-0 max-w-[46%] shrink-0 items-center gap-2 rounded-[12px] border pl-3.5 pr-3 text-[13px] font-bold transition sm:hidden ${
               activeCategory
-                ? "border-[#0a2e6e] bg-[#0a2e6e] text-white"
+                ? "border-gold bg-gold text-gold-ink"
                 : "border-[#cfdcee] bg-white text-[#18315b]"
             }`}
           >
@@ -294,7 +294,7 @@ export default function ProductCatalogue() {
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="mt-4 rounded-[10px] bg-[#0a2e6e] px-5 py-2.5 text-[12px] font-bold text-white"
+            className="mt-4 rounded-[10px] bg-gold px-5 py-2.5 text-[12px] font-bold text-gold-ink"
           >
             Clear search
           </button>
@@ -312,7 +312,7 @@ export default function ProductCatalogue() {
           <button
             type="button"
             onClick={() => setLimit((n) => n + PAGE_SIZE)}
-            className="rounded-full border border-[#b9cbe4] bg-brand-600 px-7 py-3 text-[13px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:text-[#154f7b]"
+            className="rounded-full border border-gold bg-white px-7 py-3 text-[13px] font-bold text-gold-deep transition-all hover:border-gold-bright hover:bg-gold-soft"
           >
             Show more products
           </button>

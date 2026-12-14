@@ -51,7 +51,7 @@ function FooterLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center text-[14px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]"
+      className="group inline-flex items-center text-[14px] text-slate-600 transition-colors duration-300 hover:text-gold-deep"
     >
       <span className="h-px w-0 shrink-0 bg-[#b8891f] transition-all duration-300 group-hover:mr-2 group-hover:w-4" />
       {children}
@@ -85,7 +85,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
               <div className="inline-block h-40">
-                <img src="/gt.webp" alt="Vaibhav International" width={200} height={120} />
+                <img src="/vi_tran_logo.png" alt="Vaibhav International" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600 font-bold leading-none text-brand-900">
                 Since 2004, Vaibhav International has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.
@@ -99,7 +99,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0a2e6e] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a537] hover:bg-[#d4a537] hover:text-[#0a2e6e] hover:shadow-[0_10px_24px_rgba(212,165,55,0.35)]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-gold-deep transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold hover:text-gold-ink hover:shadow-[0_10px_24px_rgba(212,165,55,0.35)]"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -110,7 +110,7 @@ export default function Footer() {
             <Col title="Quick Links">
               <ul className="space-y-2.5">
                 {quick.map(({ label, href }) => (
-                  <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
+                  <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-gold-deep">
                     <FooterLink href={href}>{label}</FooterLink>
                   </li>
                 ))}
@@ -120,7 +120,7 @@ export default function Footer() {
             <Col title="Our Products">
               <ul className="space-y-2.5">
                 {productLinks.slice(0, 5).map(({ label, href }) => (
-                 <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
+                 <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-gold-deep">
                     <FooterLink href={href}>{label}</FooterLink>
                   </li>
                 ))}
@@ -130,13 +130,13 @@ export default function Footer() {
             <Col title="Contact Us">
               <ul className="space-y-3">
                 {contacts.map(({ icon: Icon, text, href, external }) => (
-                 <li key={text} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
+                 <li key={text} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-gold-deep">
                     <a
                       href={href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-start gap-3 text-[14px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]"
+                      className="group flex items-start gap-3 text-[14px] text-slate-600 transition-colors duration-300 hover:text-gold-deep"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-[#b8891f] transition-all duration-300 group-hover:border-[#d4a537] group-hover:bg-[#d4a537] group-hover:text-[#0a2e6e]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-[#b8891f] transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-gold-ink">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="break-words pt-1 leading-snug">{text}</span>

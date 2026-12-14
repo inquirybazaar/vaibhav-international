@@ -111,7 +111,7 @@ export default function ContactPage() {
                 <li>
                   <Link
                     href="/"
-                    className="text-[#5b6b84] transition-colors hover:text-[#0866f5]"
+                    className="text-[#5b6b84] transition-colors hover:text-gold-deep"
                   >
                     Home
                   </Link>

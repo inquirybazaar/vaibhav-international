@@ -58,10 +58,10 @@ body {
     @apply inline-block rounded-md border border-brand-200/70 bg-white/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-800;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3 text-[13px] font-semibold text-white shadow-soft transition hover:bg-brand-800;
+    @apply inline-flex items-center gap-2 rounded-full bg-gold text-gold-ink px-6 py-3 text-[13px] font-semibold shadow-soft transition hover:brightness-105;
   }
   .btn-outline {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-300 bg-white/70 px-5 py-2.5 text-[13px] font-semibold text-brand-900 transition hover:bg-brand-50;
+    @apply inline-flex items-center gap-2 rounded-full border border-gold bg-white/70 px-5 py-2.5 text-[13px] font-semibold text-gold-deep transition hover:bg-gold-soft;
   }
 
   /* form fields (blog admin) */

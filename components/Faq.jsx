@@ -82,7 +82,7 @@ function MobileAccordion() {
             >
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-[13px] font-semibold transition-colors ${
-                  isOpen ? "bg-[#0a2e6e] text-white" : "bg-[#e3ecf9] text-[#1b4fb0]"
+                  isOpen ? "bg-gold text-gold-ink" : "bg-[#e3ecf9] text-[#1b4fb0]"
                 }`}
               >
                 {pad(i + 1)}
@@ -137,10 +137,10 @@ function MobileAccordion() {
         </div>
         <a
           href="/contact"
-          className="group relative mt-4 inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13.5px] font-semibold text-[#0a2e6e] sm:mt-0 sm:w-auto"
+          className="group relative mt-4 inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13.5px] font-semibold text-gold-deep sm:mt-0 sm:w-auto"
         >
           Contact Us
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition-transform group-hover:translate-x-1">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-gold-ink transition-transform group-hover:translate-x-1">
             <ArrowRight size={16} />
           </span>
         </a>
@@ -205,13 +205,13 @@ export default function Faq() {
                       onClick={() => setIdx(i)}
                       className={`group relative flex items-center gap-4 overflow-hidden rounded-full border py-2 pl-2.5 pr-5 text-left transition-all duration-300 ${
                         isActive
-                          ? "translate-x-2 border-[#d6b65f] bg-[#0a2e6e] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
+                          ? "translate-x-2 border-[#d6b65f] bg-gold text-gold-ink shadow-[0_15px_35px_rgba(176,125,36,0.3)]"
                           : "border-[#dbe6f5] bg-white text-[#0f2a5c] shadow-[0_8px_24px_rgba(40,90,180,0.10)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.18)]"
                       }`}
                     >
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-[13px] font-semibold transition-colors ${
-                          isActive ? "bg-white text-[#0a2e6e]" : "bg-[#e3ecf9] text-[#1b4fb0]"
+                          isActive ? "bg-white text-gold-deep" : "bg-[#e3ecf9] text-[#1b4fb0]"
                         }`}
                       >
                         {pad(i + 1)}
@@ -220,7 +220,7 @@ export default function Faq() {
                       <ArrowRight
                         className={`h-4 w-4 shrink-0 transition-all ${
                           isActive
-                            ? "text-[#e6c778]"
+                            ? "text-gold-ink"
                             : "text-[#1b4fb0] opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
                         }`}
                       />
@@ -293,14 +293,14 @@ export default function Faq() {
                       <button
                         aria-label="Previous question"
                         onClick={() => go(-1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-gold-deep shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
                       >
                         <ArrowLeft className="h-5 w-5" />
                       </button>
                       <button
                         aria-label="Next question"
                         onClick={() => go(1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-gold-deep shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
                       >
                         <ArrowRight className="h-5 w-5" />
                       </button>
@@ -330,10 +330,10 @@ export default function Faq() {
                       href="/contact"
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.97 }}
-                      className="group relative inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#0a2e6e]"
+                      className="group relative inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-gold-deep"
                     >
                       Contact Us
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition-transform group-hover:translate-x-1">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-gold-ink transition-transform group-hover:translate-x-1">
                         <ArrowRight size={16} />
                       </span>
                     </motion.a>

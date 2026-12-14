@@ -161,7 +161,7 @@ export default function ContactUs() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-6 rounded-full border border-[#dbe6f5] bg-[#eef6fd] px-6 py-2.5 text-[14px] font-semibold text-[#1b3f8b] transition hover:bg-[#dcecfa]"
+                  className="mt-6 rounded-full border border-gold bg-white px-6 py-2.5 text-[14px] font-semibold text-gold-deep transition hover:bg-gold-soft"
                 >
                   Send another message
                 </button>
@@ -259,10 +259,10 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+                    className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
                   >
                     {status === "sending" ? "Sending…" : "Send Message"}
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep">
                       {status === "sending" ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
