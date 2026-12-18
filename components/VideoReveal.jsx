@@ -565,7 +565,7 @@ export default function VideoReveal({
     <section
       ref={sectionRef}
       aria-label="Coloured powder scroll reveal"
-      className={`relative w-full bg-white ${className}`}
+      className={`relative w-full bg-white ${className} absolute top-0 left-0 z-10`}
       style={{ height: `${totalVh + 100}vh` }}
     >
       <div
