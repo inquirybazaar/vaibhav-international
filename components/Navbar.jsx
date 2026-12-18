@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -18,11 +19,11 @@ const catalogue = products.map((p) => ({
 
 const categoryList = categories.map((c) => {
   const items = products.filter((p) => p.category === c.id);
+
   return {
     slug: c.id,
     name: c.label,
     count: items.length,
-    // first product image in the category is used as its thumbnail
     image: items.find((p) => p.image)?.image ?? null,
   };
 });
@@ -37,28 +38,39 @@ const links = [
 
 const categoryHref = (category) =>
   `/products?category=${encodeURIComponent(category.slug)}`;
+
 const productHref = (product) => `/products/${product.slug}`;
 
 function isActive(pathname, href) {
   if (!pathname) return false;
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
+  const path =
+    pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
   if (href === "/") return path === "/";
+
   return path === href || path.startsWith(`${href}/`);
 }
 
 export default function Navbar() {
   const pathname = usePathname();
+
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobileProducts, setMobileProducts] = useState(false);
-  const [activeCat, setActiveCat] = useState(categoryList[0]?.slug || "");
+  const [activeCat, setActiveCat] = useState(
+    categoryList[0]?.slug || ""
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -69,27 +81,36 @@ export default function Navbar() {
     setMobileProducts(false);
   }, [pathname]);
 
-  // Close the mega menu on Escape or when clicking outside the header
+  // Close mega menu on Escape or outside click
   useEffect(() => {
     if (!mega) return;
+
     const onClick = (e) => {
       if (!e.target.closest("header")) setMega(false);
     };
+
     const onKey = (e) => {
       if (e.key === "Escape") setMega(false);
     };
+
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
+
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
     };
   }, [mega]);
 
-  const activeCategory = categoryList.find((c) => c.slug === activeCat);
+  const activeCategory = categoryList.find(
+    (c) => c.slug === activeCat
+  );
 
   const catProducts = useMemo(
-    () => catalogue.filter((p) => p.category === activeCategory?.name),
+    () =>
+      catalogue.filter(
+        (p) => p.category === activeCategory?.name
+      ),
     [activeCategory]
   );
 
@@ -97,19 +118,43 @@ export default function Navbar() {
     <motion.header
       initial={{ y: -90, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       onMouseLeave={() => setMega(false)}
-      className="sticky top-0 z-50 -mb-[72px] border-b border-transparent bg-white/5 backdrop-blur-[12px] transition-[background-color,border-color,box-shadow] duration-300 lg:-mb-[104px]"
+      className={`sticky top-0 z-50 isolate -mb-[72px] border-b transition-all duration-500 lg:-mb-[104px] ${
+        scrolled
+          ? "border-white/30 bg-white/90 shadow-[0_8px_30px_rgba(20,50,75,0.08)] backdrop-blur-xl"
+          : "border-white/20 bg-white/75 backdrop-blur-xl"
+      }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[3%]">
-        <div className="logo-box">
-          <Logo />
-        </div>
+    {/* LEFT 20% NAVBAR GRADIENT */}
+<div
+  className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[30%]
+  bg-gradient-to-r
+  from-[#173F5B]
+  via-[#315B75]
+  via-[#DCEAF5]
+  to-transparent"
+/>
 
+      {/* NAVBAR CONTENT */}
+      <div className="relative mx-auto flex h-[72px] max-w-full items-center justify-between px-[5%] lg:h-[104px] lg:px-[3%]">
+
+{/* LOGO - LEFT 20% */}
+<div className="relative z-10 flex w-[20%] shrink-0 items-center justify-start">
+  <div className="flex items-center [&_img]:h-auto [&_img]:w-[115px] [&_img]:max-w-none lg:[&_img]:w-[150px]">
+    <Logo />
+  </div>
+</div>
+
+        {/* DESKTOP NAVIGATION */}
         <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
           {links.map((l) => {
             const current = isActive(pathname, l.link);
             const highlighted = current || (l.dropdown && mega);
+
             return (
               <Link
                 key={l.label}
@@ -119,7 +164,7 @@ export default function Navbar() {
                 aria-current={current ? "page" : undefined}
                 aria-haspopup={l.dropdown ? "true" : undefined}
                 aria-expanded={l.dropdown ? mega : undefined}
-                className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
+                className={`relative flex items-center gap-1 py-1 text-[18px] font-semibold transition-colors xl:text-[18px] ${
                   highlighted
                     ? "text-black/90"
                     : "text-black/90 hover:text-black/50"
@@ -138,7 +183,11 @@ export default function Navbar() {
                 {current && (
                   <motion.span
                     layoutId="nav-underline"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 32,
+                    }}
                     className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-gold"
                   />
                 )}
@@ -147,7 +196,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* CTA & Mobile Toggle */}
+        {/* CTA & MOBILE TOGGLE */}
         <div className="flex items-center gap-3">
           <motion.button
             type="button"
@@ -170,12 +219,16 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             className="rounded-lg p-2 text-gold-deep lg:hidden"
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Desktop mega menu */}
+      {/* DESKTOP MEGA MENU */}
       <AnimatePresence>
         {mega && (
           <motion.div
@@ -184,17 +237,30 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-x-0 top-full hidden lg:block"
+            className="pointer-events-none absolute inset-x-0 top-full z-30 hidden lg:block"
           >
-            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-brand-800 p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
+            <div
+              className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))]
+              w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden
+              rounded-b-[28px] border border-t-0 border-white/15
+              bg-brand-800 p-6
+              shadow-[0_24px_60px_rgba(21,79,123,0.22)]"
+            >
               <div className="grid h-full grid-cols-[300px_minmax(0,1fr)] gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
-                {/* Categories */}
-                <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-white/20 bg-white/10 p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
+
+                {/* CATEGORIES */}
+                <div
+                  className="min-h-0 overflow-y-auto overscroll-contain
+                  rounded-2xl border border-white/20 bg-white/10 p-4
+                  [scrollbar-color:#9cc4e4_transparent]
+                  [scrollbar-width:thin]"
+                >
                   <div className="flex items-center justify-between border-b border-white/20 pb-3">
                     <span className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider text-white">
                       <LayoutGrid className="h-4 w-4 text-white" />
                       Categories
                     </span>
+
                     <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-bold text-white">
                       {categoryList.length}
                     </span>
@@ -203,20 +269,30 @@ export default function Navbar() {
                   <ul className="mt-3 space-y-2">
                     {categoryList.map((category) => {
                       const active = category.slug === activeCat;
+
                       return (
                         <li key={category.slug}>
                           <Link
                             href={categoryHref(category)}
                             onClick={() => setMega(false)}
-                            onMouseEnter={() => setActiveCat(category.slug)}
-                            onFocus={() => setActiveCat(category.slug)}
+                            onMouseEnter={() =>
+                              setActiveCat(category.slug)
+                            }
+                            onFocus={() =>
+                              setActiveCat(category.slug)
+                            }
                             className={`flex items-center gap-3 rounded-xl p-2.5 transition ${
                               active
                                 ? "bg-white text-gold-deep shadow-md ring-2 ring-gold"
                                 : "bg-white text-gold-deep hover:bg-gold-soft"
                             }`}
                           >
-                            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-gold-deep/40">
+                            <span
+                              className="grid h-12 w-12 shrink-0
+                              place-items-center overflow-hidden
+                              rounded-lg bg-white text-[16px]
+                              font-extrabold text-gold-deep/40"
+                            >
                               {category.image ? (
                                 <img
                                   src={category.image}
@@ -233,6 +309,7 @@ export default function Navbar() {
                               <span className="block text-[14.5px] font-bold leading-snug">
                                 {category.name}
                               </span>
+
                               <span className="block text-[12px] text-gold-deep/80">
                                 {category.count} Products
                               </span>
@@ -240,7 +317,9 @@ export default function Navbar() {
 
                             <ArrowRight
                               className={`h-4 w-4 shrink-0 ${
-                                active ? "text-gold-bright" : "text-gold-deep/40"
+                                active
+                                  ? "text-gold-bright"
+                                  : "text-gold-deep/40"
                               }`}
                             />
                           </Link>
@@ -250,12 +329,13 @@ export default function Navbar() {
                   </ul>
                 </div>
 
-                {/* Products of the hovered category */}
+                {/* PRODUCTS OF HOVERED CATEGORY */}
                 <div className="flex min-h-0 min-w-0 flex-col">
                   <div className="mb-3 flex items-center justify-between gap-4">
                     <h3 className="text-[16px] font-extrabold text-white">
                       {activeCategory?.name}
                     </h3>
+
                     <div className="flex gap-4 text-[13px] font-bold">
                       {activeCategory && (
                         <Link
@@ -266,6 +346,7 @@ export default function Navbar() {
                           View category
                         </Link>
                       )}
+
                       <Link
                         href="/products"
                         onClick={() => setMega(false)}
@@ -276,7 +357,6 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  {/* key resets the scroll position when the category changes */}
                   <ul
                     key={activeCat}
                     className="grid min-h-0 flex-1 grid-cols-2 content-start gap-3 overflow-y-auto overscroll-contain pb-2 pr-2 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]"
@@ -288,7 +368,12 @@ export default function Navbar() {
                           onClick={() => setMega(false)}
                           className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-gold hover:shadow-md"
                         >
-                          <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-gold-deep/30">
+                          <span
+                            className="grid h-[72px] w-[72px] shrink-0
+                            place-items-center overflow-hidden rounded-xl
+                            border border-[#e8f0f9] bg-white text-[20px]
+                            font-extrabold text-gold-deep/30"
+                          >
                             {product.image ? (
                               <img
                                 src={product.image}
@@ -305,9 +390,11 @@ export default function Navbar() {
                             <span className="block text-[11px] font-extrabold tracking-wider text-gold-bright">
                               {String(index + 1).padStart(2, "0")}
                             </span>
+
                             <span className="block text-[14px] font-semibold leading-snug text-gold-deep">
                               {product.title}
                             </span>
+
                             <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-gold-deep/80 group-hover:text-gold-bright">
                               View Product
                               <ArrowRight className="h-3 w-3" />
@@ -330,18 +417,19 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Navigation */}
+      {/* MOBILE NAVIGATION */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-[#dce6f2] bg-white lg:hidden"
+            className="relative z-20 overflow-hidden border-t border-[#dce6f2] bg-white lg:hidden"
           >
             <div className="flex max-h-[calc(100dvh-84px)] flex-col gap-1 overflow-y-auto px-5 py-4">
               {links.map((l, i) => {
                 const current = isActive(pathname, l.link);
+
                 return (
                   <motion.div
                     key={l.label}
@@ -361,6 +449,7 @@ export default function Navbar() {
                         }`}
                       >
                         {l.label}
+
                         {current && (
                           <span className="h-2 w-2 rounded-full bg-gold" />
                         )}
@@ -371,7 +460,9 @@ export default function Navbar() {
                           type="button"
                           aria-label="Show categories"
                           aria-expanded={mobileProducts}
-                          onClick={() => setMobileProducts(!mobileProducts)}
+                          onClick={() =>
+                            setMobileProducts(!mobileProducts)
+                          }
                           className="p-3 text-gold-deep"
                         >
                           <ChevronDown
@@ -420,7 +511,11 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      {/* QUOTE MODAL */}
+      <QuoteModal
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+      />
     </motion.header>
   );
 }
