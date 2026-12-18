@@ -1,141 +1,411 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  ClipboardList,
-  FlaskConical,
-  MessageSquareQuote,
-  PackageCheck,
-  Truck,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, Layers } from "lucide-react";
+
+
+function ClipboardIcon() {
+  return (
+    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="cb-board" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3f7de0" />
+          <stop offset="1" stopColor="#123f9c" />
+        </linearGradient>
+        <linearGradient id="cb-pencil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffc247" />
+          <stop offset="1" stopColor="#f08a00" />
+        </linearGradient>
+      </defs>
+      <rect x="18" y="16" width="70" height="92" rx="10" fill="url(#cb-board)" />
+      <rect x="26" y="26" width="54" height="74" rx="5" fill="#f4f8ff" />
+      <rect x="40" y="8" width="26" height="16" rx="5" fill="#8a97aa" />
+      <rect x="46" y="12" width="14" height="6" rx="3" fill="#dfe6f0" />
+      {[40, 58, 76].map((y) => (
+        <g key={y}>
+          <path
+            d={`M32 ${y} l4 4 l8 -9`}
+            stroke="#f5a000"
+            strokeWidth="3.5"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect x="50" y={y - 5} width="26" height="4" rx="2" fill="#b9c8de" />
+          <rect x="50" y={y + 2} width="18" height="3.5" rx="1.75" fill="#d3ddec" />
+        </g>
+      ))}
+      <g transform="rotate(38 92 56)">
+        <rect x="84" y="20" width="16" height="62" rx="3" fill="url(#cb-pencil)" />
+        <rect x="84" y="20" width="16" height="10" rx="3" fill="#ff8a8a" />
+        <path d="M84 82 L92 100 L100 82 Z" fill="#f6d9a8" />
+        <path d="M89 94 L92 100 L95 94 Z" fill="#2b3a55" />
+      </g>
+    </svg>
+  );
+}
+
+function FlaskIcon() {
+  return (
+    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="fl-liq" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#38a6ff" />
+          <stop offset="1" stopColor="#1546d6" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M46 10 h28 v8 h-4 v26 l30 52 a9 9 0 0 1 -8 14 H28 a9 9 0 0 1 -8 -14 l30 -52 V18 h-4 Z"
+        fill="#e8f1fb"
+        stroke="#b8cde6"
+        strokeWidth="2"
+      />
+      <path
+        d="M36 72 q12 -8 24 0 t24 0 l10 20 a9 9 0 0 1 -8 14 H34 a9 9 0 0 1 -8 -14 Z"
+        fill="url(#fl-liq)"
+      />
+      <circle cx="48" cy="86" r="4" fill="#bfe4ff" />
+      <circle cx="66" cy="94" r="3" fill="#bfe4ff" />
+      <circle cx="76" cy="82" r="2.5" fill="#bfe4ff" />
+      <circle cx="58" cy="76" r="2" fill="#bfe4ff" />
+      <rect x="42" y="8" width="36" height="6" rx="3" fill="#cfdcec" />
+    </svg>
+  );
+}
+
+function ChatIcon() {
+  return (
+    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="ch-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2f8cf0" />
+          <stop offset="1" stopColor="#0b3bb0" />
+        </linearGradient>
+        <linearGradient id="ch-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffc247" />
+          <stop offset="1" stopColor="#f08a00" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M70 40 h30 a16 16 0 0 1 16 16 v14 a16 16 0 0 1 -16 16 h-4 l6 16 l-20 -16 h-12 a16 16 0 0 1 -16 -16 V56 a16 16 0 0 1 16 -16 Z"
+        fill="url(#ch-gold)"
+      />
+      <path
+        d="M34 14 h40 a20 20 0 0 1 20 20 v14 a20 20 0 0 1 -20 20 H52 l-22 16 l4 -16 a20 20 0 0 1 -14 -20 V34 a20 20 0 0 1 20 -20 Z"
+        fill="url(#ch-blue)"
+      />
+      <circle cx="38" cy="42" r="6" fill="#fff" />
+      <circle cx="56" cy="42" r="6" fill="#fff" />
+      <circle cx="74" cy="42" r="6" fill="#fff" />
+    </svg>
+  );
+}
+
+function BoxIcon() {
+  return (
+    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="bx-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f6b64c" />
+          <stop offset="1" stopColor="#d9881c" />
+        </linearGradient>
+        <linearGradient id="bx-side" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e9a233" />
+          <stop offset="1" stopColor="#c47713" />
+        </linearGradient>
+      </defs>
+      <path d="M10 44 L38 24 L62 36 L36 56 Z" fill="#f0d8a8" />
+      <path d="M62 36 L90 22 L112 40 L84 54 Z" fill="#f4e2bb" />
+      <path d="M10 44 L36 56 V102 L10 88 Z" fill="url(#bx-side)" />
+      <path d="M36 56 L84 54 V100 L36 102 Z" fill="url(#bx-front)" />
+      <path d="M84 54 L112 40 V86 L84 100 Z" fill="url(#bx-side)" />
+      <path d="M50 30 L70 20 L84 28 L64 38 Z" fill="#fff" opacity=".85" />
+      <circle cx="90" cy="86" r="17" fill="#1f63d8" stroke="#fff" strokeWidth="3" />
+      <path
+        d="M81 86 l7 7 l12 -14"
+        stroke="#fff"
+        strokeWidth="4.5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function TruckIcon() {
+  return (
+    <svg viewBox="0 0 140 120" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="tr-cab" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2f7ff0" />
+          <stop offset="1" stopColor="#0b3bb0" />
+        </linearGradient>
+      </defs>
+      <g stroke="#ffb531" strokeWidth="4" strokeLinecap="round">
+        <path d="M6 44 h24" />
+        <path d="M14 56 h22" />
+        <path d="M4 68 h26" />
+      </g>
+      <rect x="38" y="30" width="64" height="48" rx="6" fill="#eef2f8" />
+      <rect x="38" y="30" width="64" height="8" rx="4" fill="#dbe3ef" />
+      <path d="M102 42 h16 l14 18 v18 h-30 Z" fill="url(#tr-cab)" />
+      <path d="M108 48 h8 l9 12 h-17 Z" fill="#cfe4ff" />
+      <rect x="36" y="76" width="96" height="8" rx="3" fill="#0b3bb0" />
+      <g>
+        <circle cx="56" cy="88" r="12" fill="#1c2f6e" />
+        <circle cx="56" cy="88" r="5" fill="#dfe6f2" />
+        <circle cx="114" cy="88" r="12" fill="#1c2f6e" />
+        <circle cx="114" cy="88" r="5" fill="#dfe6f2" />
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 
 const steps = [
   {
-    title: "Share Your Requirement",
+    title: ["Share Your", "Requirement"],
     desc: "Tell us the product, grade, quantity and application. Call, email or send an enquiry.",
-    icon: ClipboardList,
+    Art: ClipboardIcon,
   },
   {
-    title: "Grade Selection",
+    title: ["Grade", "Selection"],
     desc: "Our team helps match the right grade to your paint, plastic, ink or rubber system.",
-    icon: FlaskConical,
+    Art: FlaskIcon,
   },
   {
-    title: "Quotation & Samples",
+    title: ["Quotation &", "Samples"],
     desc: "Receive a clear quotation, with samples where needed, so you can approve before you order.",
-    icon: MessageSquareQuote,
+    Art: ChatIcon,
   },
   {
-    title: "Order & Packing",
+    title: ["Order &", "Packing"],
     desc: "We confirm the order, check the material and pack it securely for transport.",
-    icon: PackageCheck,
+    Art: BoxIcon,
   },
   {
-    title: "Delivery & Support",
-    desc: "Your order is dispatched to your site, and we stay available for repeat orders and queries.",
-    icon: Truck,
+    title: ["Delivery &", "Support"],
+    desc: "Your order is dispatched to your site and we stay available for post-order and qualitative support.",
+    Art: TruckIcon,
   },
 ];
 
-function Step({ step, index }) {
-  const Icon = step.icon;
+const HEX = "polygon(50% 0%, 100% 14%, 100% 84%, 50% 100%, 0% 84%, 0% 14%)";
+
+/* Dotted arc that sweeps over each card, with a dot at either end */
+function Arc() {
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55, delay: index * 0.08 }}
-      className="relative flex gap-4 pb-8 last:pb-0 lg:block lg:pb-0 lg:text-center"
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 300 100"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute left-0 top-[4px] hidden h-[100px] w-full lg:block"
     >
-      {/* mobile: vertical connector line */}
-      {index < steps.length - 1 && (
-        <span
-          aria-hidden="true"
-          className="absolute left-[27px] top-14 h-[calc(100%-3.5rem)] w-px bg-gradient-to-b from-[#d6b86b] to-[#b3c8e6] lg:hidden"
+      <path
+        d="M3 96 C 20 30, 80 4, 150 4 C 220 4, 280 30, 297 96"
+        fill="none"
+        stroke="#3b82e6"
+        strokeWidth="1.4"
+        strokeDasharray="2 4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+/* Navy ribbon + white chevron bubble that links two cards */
+function Connector() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-[46px] top-[134px] z-20 hidden h-[62px] w-[92px] lg:block"
+    >
+      <svg viewBox="0 0 92 62" className="h-full w-full">
+        <defs>
+          <linearGradient id="rb-navy" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#0d3a9a" />
+            <stop offset="1" stopColor="#12408f" />
+          </linearGradient>
+          <linearGradient id="rb-orange" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ff9a3c" />
+            <stop offset="1" stopColor="#ffbf4a" />
+          </linearGradient>
+        </defs>
+        <path d="M0 8 Q46 -6 92 8 L92 34 Q46 64 0 34 Z" fill="url(#rb-orange)" />
+        <path d="M0 6 Q46 -8 92 6 L92 26 Q46 52 0 26 Z" fill="url(#rb-navy)" />
+      </svg>
+      <span className="absolute left-1/2 top-[6px] flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-white shadow-[0_3px_8px_rgba(10,46,110,0.35)]">
+        <ChevronRight className="h-4 w-4 text-[#1a5fd0]" strokeWidth={3} />
+      </span>
+    </div>
+  );
+}
+
+function Step({ step, index }) {
+  const { Art } = step;
+  const last = index === steps.length - 1;
+
+  return (
+    <li className="relative flex flex-col items-center pt-12 lg:pt-14">
+      <Arc />
+
+      {/* number badge */}
+      <span className="absolute left-1/2 top-0 z-30 flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-[#f5a623] bg-[linear-gradient(160deg,#1c4fb8,#08286b)] text-[22px] font-bold text-white shadow-[0_6px_14px_rgba(8,40,107,0.4)]">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      {/* card: orange rim sits behind the white hexagon */}
+      <div className="relative w-full max-w-[320px] drop-shadow-[0_16px_18px_rgba(20,60,140,0.22)] lg:max-w-none">
+        {/* orange rim */}
+        <div
+          className="absolute inset-0 translate-y-[9px] bg-[linear-gradient(180deg,#ffb531,#f59a12)]"
+          style={{ clipPath: HEX }}
         />
-      )}
+        {/* thin blue outline so the hexagon reads against the background */}
+        <div className="relative bg-[#cfdcf2] p-[1.5px]" style={{ clipPath: HEX }}>
+          <div
+            className="bg-[linear-gradient(180deg,#ffffff_0%,#f3f7fd_100%)] px-6 pb-14 pt-10 text-center lg:min-h-[340px]"
+            style={{ clipPath: HEX }}
+          >
+            <div className="mx-auto h-[84px] w-[96px] drop-shadow-[0_10px_10px_rgba(20,60,140,0.25)]">
+              <Art />
+            </div>
 
-      {/* icon bubble */}
-      <div className="relative z-10 shrink-0 lg:mx-auto lg:w-fit">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d6b65f] bg-[#0a2e6e] text-white shadow-[0_14px_28px_-12px_rgba(30,80,180,0.6)] lg:h-20 lg:w-20">
-          <Icon className="h-6 w-6 lg:h-8 lg:w-8" strokeWidth={1.5} />
-        </span>
-        <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#d6b65f] text-[11px] font-bold text-[#0a2e6e] lg:-right-2 lg:-top-2 lg:h-7 lg:w-7 lg:text-[12px]">
-          {index + 1}
-        </span>
+            <h3
+              className="mt-2 text-[21px] font-bold leading-[1.15] text-[#0a2a6b]"
+              style={{ fontFamily: "inherit" }}
+            >
+              {step.title[0]}
+              <br />
+              {step.title[1]}
+            </h3>
+
+            <span className="mx-auto mt-3 block h-[3px] w-[50px] rounded-full bg-[#f5a623]" />
+
+            <p className="mx-auto mt-3 max-w-[230px] text-[14.5px] leading-[1.45] text-[#444b57]">
+              {step.desc}
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="min-w-0 flex-1 pt-1 lg:mt-5 lg:pt-0">
-        <h3 className="font-serif text-[19px] font-semibold leading-[1.2] text-[#0f2a5c] lg:text-[20px]">
-          {step.title}
-        </h3>
-        <p className="mt-2 text-[14.5px] leading-[1.6] text-[#52667d] lg:mx-auto lg:max-w-[240px]">
-          {step.desc}
-        </p>
-      </div>
-    </motion.li>
+      {/* arc end dots sit on the card shoulders */}
+      <span className="absolute left-0 top-[100px] hidden h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-[#3b82e6] lg:block" />
+      <span className="absolute right-0 top-[100px] hidden h-[7px] w-[7px] translate-x-1/2 rounded-full bg-[#3b82e6] lg:block" />
+
+      {!last && <Connector />}
+    </li>
   );
 }
 
 export default function HowWeWork() {
   return (
-    <section id="how-we-work" className="relative isolate overflow-hidden bg-white">
-      <div
+    <section
+      id="how-we-work"
+      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#f4f8fe_0%,#ffffff_45%,#f1f6fd_100%)]" 
+    >
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-[320px] w-[320px] rounded-full opacity-60 blur-3xl sm:h-[460px] sm:w-[460px]"
-        style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
-      />
+        viewBox="0 0 400 160"
+        className="pointer-events-none absolute left-0 top-0 -z-10 h-[110px] w-[240px] sm:h-[150px] sm:w-[330px]"
+      >
+        <defs>
+          <linearGradient id="tl-o" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#f5a623" />
+            <stop offset="1" stopColor="#ffd66b" />
+          </linearGradient>
+          <linearGradient id="tl-b" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#dbe9fb" />
+            <stop offset="1" stopColor="#f4f8fe" />
+          </linearGradient>
+        </defs>
+        <path d="M0 0 H330 C280 60 150 90 0 120 Z" fill="url(#tl-b)" />
+        <path d="M0 78 C120 70 200 50 250 22 C200 90 100 130 0 150 Z" fill="url(#tl-o)" />
+      </svg>
 
-      <div className="relative mx-auto max-w-[1760px] px-4 py-10 sm:px-[5%] sm:py-10 lg:px-[5.5%] lg:py-16">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 120"
+        className="pointer-events-none absolute bottom-0 -left-20 -z-10 h-[70px] w-[260px] sm:h-[100px] sm:w-[400px]"
+      >
+        <defs>
+          <linearGradient id="bl-b" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#0b4bd1" />
+            <stop offset="1" stopColor="#5aa0f2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 120 V30 C80 40 150 70 230 120 Z" fill="url(#bl-b)" />
+        <path d="M0 24 C90 20 160 50 240 100" fill="none" stroke="#f5a623" strokeWidth="5" />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 120"
+        className="pointer-events-none absolute bottom-0 -right-20 -z-10 h-[70px] w-[260px] sm:h-[100px] sm:w-[400px]"
+      >
+        <defs>
+          <linearGradient id="br-b" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stopColor="#0b4bd1" />
+            <stop offset="1" stopColor="#5aa0f2" />
+          </linearGradient>
+          <linearGradient id="br-o" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffd66b" />
+            <stop offset="1" stopColor="#f5a623" />
+          </linearGradient>
+        </defs>
+        <path d="M400 120 V40 C330 40 260 70 190 120 Z" fill="url(#br-b)" />
+        <path d="M400 18 C330 24 270 50 210 96 C280 70 340 66 400 70 Z" fill="url(#br-o)" />
+      </svg>
+
+      <div className="relative w-full px-4 pb-24 pt-10 sm:px-6 sm:pt-10 lg:px-5 lg:pb-28 2xl:px-8">
         {/* ---------- heading ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mx-auto max-w-[760px] text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#1b3f8b] shadow-sm sm:px-4 sm:py-2 sm:text-[13px]">
-            <Workflow className="h-4 w-4 text-[#c8921f]" />
+        <div className="mx-auto max-w-full text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#f5a623] bg-white px-5 py-2 text-[15px] font-semibold text-[#0a2a6b] shadow-sm">
+            <Layers className="h-5 w-5 text-[#f5a623]" strokeWidth={2.2} />
             How We Work
           </span>
 
-          <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+          <h2 style={{ fontFamily: "inherit" }} className="mt-5 text-[30px] font-bold leading-[1.15] tracking-tight text-[#0a2a6b] sm:text-[44px] lg:text-[58px]">
             A Simple Process,
-            <em className="block font-medium italic text-[#c8921f]">From Enquiry to Delivery</em>
+            <span className="relative mt-1 block">
+            
+              <em className="font-bold italic">
+                <span className="text-[#f5a623]">From </span>
+                <span className="text-[#0a2a6b]">Enquiry to Delivery</span>
+              </em>
+            </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">
-            Five clear steps so you always know what happens next.
-          </p>
-        </motion.div>
+          <div className="mx-auto mt-5 flex max-w-[800px] items-center justify-center gap-4">
+            <span className="hidden h-px w-[90px] bg-[#8a94a6] sm:block" />
+            <p className="text-[14.5px] leading-[1.5] text-[#444b57] sm:text-[17px]">
+              Five clear steps so you always know what happens next.
+            </p>
+            <span className="hidden h-px w-[90px] bg-[#8a94a6] sm:block" />
+          </div>
+        </div>
 
         {/* ---------- steps ---------- */}
-        <div className="relative mx-auto mt-10 max-w-[520px] sm:mt-14 lg:max-w-none">
-          {/* desktop: horizontal connector behind the icons */}
-          <span
-            aria-hidden="true"
-            className="absolute left-[10%] right-[10%] top-10 hidden h-px bg-gradient-to-r from-[#d6b86b] via-[#b3c8e6] to-[#d6b86b] lg:block"
-          />
-          <ol className="relative grid grid-cols-1 lg:grid-cols-5 lg:gap-6">
+        <div className="relative mx-auto mt-10 max-w-[520px] sm:mt-12 lg:max-w-none">
+          <ol className="relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-x-[26px]">
             {steps.map((s, i) => (
-              <Step key={s.title} step={s} index={i} />
+              <Step key={s.title.join(" ")} step={s} index={i} />
             ))}
           </ol>
         </div>
 
         {/* ---------- CTA ---------- */}
-        <div className="mt-10 flex justify-center sm:mt-14">
+        <div className="mt-10 flex justify-center sm:mt-6">
           <Link
             href="/contact"
-            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+            className="group inline-flex w-full items-center justify-between gap-10 rounded-full bg-[linear-gradient(90deg,#0a2a6b,#123f9c)] py-2 pl-12 pr-2 text-[20px] font-semibold text-white shadow-[0_0_0_4px_#ffffff,0_0_0_5px_#d6e2f5,0_16px_30px_rgba(10,42,107,0.3)] transition hover:brightness-110 sm:w-auto"
           >
             Start Your Enquiry
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
-              <ArrowRight className="h-4 w-4" />
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ffc247,#f5a000)] text-white transition group-hover:translate-x-0.5">
+              <ArrowRight className="h-6 w-6" strokeWidth={2.6} />
             </span>
           </Link>
         </div>

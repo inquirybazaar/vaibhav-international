@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import {
   ArrowRight,
@@ -13,8 +12,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import Img from "@/components/ui/Img";
-import { categories, products, formatPrice } from "@/lib/products";
+import ProductCard from "@/components/product/ProductCard"; 
+import { categories, products } from "@/lib/products";
 
 const PAGE_SIZE = 12;
 
@@ -38,7 +37,8 @@ const CATEGORY_OPTIONS = [
   ...categories.map((c) => ({ id: c.id, label: c.label, count: counts[c.id] || 0 })),
 ];
 
-function ProductCard({ p, index }) {
+/* grid item: the shared ProductCard plus the staggered entrance */
+function GridItem({ p, index }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -46,49 +46,7 @@ function ProductCard({ p, index }) {
       transition={{ duration: 0.4, delay: Math.min(index % PAGE_SIZE, 8) * 0.03 }}
       className="h-full"
     >
-      <Link
-        href={`/products/${p.slug}`}
-        aria-label={p.name}
-        className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-[#dbe6f5] bg-white shadow-[0_10px_24px_-16px_rgba(30,80,180,0.35)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_18px_32px_-16px_rgba(30,80,180,0.45)] sm:rounded-[22px]"
-      >
-        <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-white">
-          <Img
-            src={p.images?.length ? p.images : p.image}
-            alt={p.name}
-            draggable={false}
-            className="absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col border-t border-[#e6eef9] bg-[#fff] p-3 sm:p-4">
-          <span className="w-fit max-w-full truncate rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#1b3f8b] sm:text-[11px]">
-            {p.categoryLabel}
-          </span>
-
-          <h3 className="mt-2 line-clamp-2 text-[14px] font-semibold leading-[1.25] text-[#0f2a5c] sm:text-[15.5px]">
-            {p.name}
-          </h3>
-
-          {/* pushes price/CTA to the bottom so every card lines up */}
-          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-            <div className="min-w-0">
-              {p.price ? (
-                <>
-                  <p className="text-[15px] font-bold leading-none text-[#0a2e6e] sm:text-[17px]">
-                    {formatPrice(p.price)}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#52667d]">per {p.priceUnit}</p>
-                </>
-              ) : (
-                <p className="text-[12.5px] font-medium text-[#52667d]">Price on request</p>
-              )}
-            </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-gold-ink transition duration-300 group-hover:translate-x-0.5 group-hover:brightness-105">
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </div>
-        </div>
-      </Link>
+      <ProductCard product={p} />
     </motion.div>
   );
 }
@@ -409,11 +367,14 @@ export default function Products() {
           )}
         </div>
 
-        {/* ---------- grid ---------- */}
+        {/* ---------- grid ----------
+            The new card is wider than the old one (footer holds an icon tile, the
+            name and an arrow), so: 1 column on phones, 2 on tablets, 3 on laptops,
+            4 only on very wide screens. */}
         {shown.length > 0 ? (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6 2xl:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 2xl:grid-cols-4">
             {shown.map((p, i) => (
-              <ProductCard key={p.id} p={p} index={i} />
+              <GridItem key={p.id} p={p} index={i} />
             ))}
           </div>
         ) : (

@@ -3,24 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Atom, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import Img from "@/components/ui/Img";
-import { featuredProducts, formatPrice } from "@/lib/products";
+import ProductCard from "@/components/product/ProductCard"; 
+import { featuredProducts } from "@/lib/products";
 
 const cats = featuredProducts.map((p) => ({
   id: p.slug,
   title: p.name,
-  desc: p.price
-    ? `${formatPrice(p.price)} / ${p.priceUnit} · ${p.categoryLabel}`
-    : p.categoryLabel,
-  icon: Atom,
-  img: p.images,
-  href: `/products/${p.slug}`,
+  product: p,
 }));
 
 const SWIPE_PX = 60; // drag distance that moves one card (desktop)
-const FOOTER = 96; // info panel height (px)
+const FOOTER = 102; // ProductCard height beyond its square image (px): footer + wave + outline
+const IMG_RATIO = 1.02; // ProductCard image height / card width
 const LIFT = 12; // how far the active card rises (px)
 const CARD_W = 32; // card width, % of the slider
 const GAP = 2; // space between cards, %
@@ -62,72 +58,6 @@ function Molecule({ className = "", flip = false }) {
   );
 }
 
-function CatCard({ c, active = false }) {
-  const Icon = c.icon;
-
-  return (
-    <Link
-      href={c.href}
-      aria-label={c.title}
-      draggable={false}
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-[22px] border-2 bg-white transition-all duration-500 ${
-        active
-          ? "border-[#d8b568] shadow-[0_26px_44px_-22px_rgba(14,58,93,0.6)]"
-          : "border-[#dce6f2] shadow-[0_14px_30px_-22px_rgba(14,58,93,0.45)] hover:border-[#8fbbe0]"
-      }`}
-    >
-      <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-white">
-        <Img
-          src={c.img}
-          alt={c.title}
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-contain"
-        />
-      </div>
-
-      <div
-        style={{ height: FOOTER }}
-        className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
-          active ? "bg-gold" : "bg-[#eef6fd]"
-        }`}
-      >
-        <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-            active ? "bg-white text-gold-deep" : "bg-white text-[#1a68a0]"
-          }`}
-        >
-          <Icon className="h-[19px] w-[19px]" strokeWidth={1.6} />
-        </span>
-
-        <div className="min-w-0 flex-1">
-          <p
-            className={`line-clamp-2 text-[14.5px] font-semibold leading-[1.2] ${
-              active ? "text-gold-ink" : "text-[#0e3a5d]"
-            }`}
-          >
-            {c.title}
-          </p>
-          <p
-            className={`mt-1 line-clamp-2 text-[12px] leading-[1.35] ${
-              active ? "text-gold-ink/80" : "text-[#52667d]"
-            }`}
-          >
-            {c.desc}
-          </p>
-        </div>
-
-        <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:translate-x-0.5 ${
-            active ? "bg-white text-gold-deep" : "bg-gold text-gold-ink"
-          }`}
-        >
-          <ArrowRight className="h-[17px] w-[17px]" strokeWidth={1.8} />
-        </span>
-      </div>
-    </Link>
-  );
-}
-
 export default function FeaturedProduct() {
   const n = cats.length;
   const [active, setActive] = useState(0);
@@ -150,7 +80,7 @@ export default function FeaturedProduct() {
     return () => ro.disconnect();
   }, []);
 
-  const cardH = Math.round((stageW * CARD_W) / 100) + FOOTER;
+  const cardH = Math.round(((stageW * CARD_W) / 100) * IMG_RATIO) + FOOTER;
 
   /* mobile: centre card i in the swipe row */
   const scrollToCard = (i) => {
@@ -305,11 +235,11 @@ export default function FeaturedProduct() {
                     style={{
                       position: "absolute",
                       width: `${CARD_W}%`,
-                      height: cardH,
                       pointerEvents: visible ? "auto" : "none",
                     }}
                   >
-                    <CatCard c={c} active={pos === 0} />
+                    {/* the front card gets the thicker "featured" outline */}
+                    <ProductCard product={c.product} featured={pos === 0} />
                   </motion.div>
                 );
               })}
@@ -351,10 +281,10 @@ export default function FeaturedProduct() {
               {cats.map((c, i) => (
                 <div
                   key={c.id}
-                  // no shadow on mobile: the scroll row would clip it into a hard line
-                  className="w-[76vw] max-w-[300px] shrink-0 snap-center sm:w-[300px] [&>a]:!shadow-none"
+                  // no drop-shadow on mobile: the scroll row would clip it into a hard line
+                  className="w-[76vw] max-w-[300px] shrink-0 snap-center sm:w-[300px] [&_article>div]:!filter-none"
                 >
-                  <CatCard c={c} active={i === active} />
+                  <ProductCard product={c.product} featured={i === active} />
                 </div>
               ))}
             </div>
