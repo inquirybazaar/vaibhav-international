@@ -53,7 +53,7 @@ export default function About() {
 
   return (
     <section id="about" className="relative bg-white py-16 lg:py-24">
-            <div className="relative mx-auto max-w-[1840px] px-5 pb-12 pt-8 sm:px-[5%] sm:pb-14 sm:pt-10 lg:px-[5.5%] lg:pt-[3%]">
+            <div className="relative mx-auto max-w-[1840px]  pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pt-[3%]">
         {/* Top: text left, image collage right */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal direction="up" className="lg:col-span-5">
