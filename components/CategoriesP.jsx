@@ -6,9 +6,7 @@ import { ArrowRight, FlaskConical } from "lucide-react";
 import Img from "@/components/ui/Img";
 import { categories, categoryCoverImages } from "@/lib/products";
 
-const MOLECULE_IMAGE = "/images/molecule.webp";
 
-/* Every product category, with a cover photo taken from its first product */
 const featured = categories.map((c) => ({
   slug: c.id,
   name: c.label,
@@ -17,25 +15,7 @@ const featured = categories.map((c) => ({
   href: `/products?category=${c.id}`,
 }));
 
-function Molecule({ className = "", delay = 0, blur = 0, opacity = 1, rotate = 0, flip = false }) {
-  return (
-    <motion.img
-      src={MOLECULE_IMAGE}
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-      initial={{ rotate }}
-      animate={{ y: [0, -14, 0], rotate: [rotate, rotate + 4, rotate] }}
-      transition={{ duration: 7, delay, repeat: Infinity, ease: "easeInOut" }}
-      className={`pointer-events-none absolute select-none object-contain ${className}`}
-      style={{
-        filter: blur ? `blur(${blur}px)` : undefined,
-        opacity,
-        scaleX: flip ? -1 : 1,
-      }}
-    />
-  );
-}
+
 
 /* One category card in the grid */
 function CategoryCard({ c, index }) {
@@ -100,13 +80,7 @@ function ViewAllCard({ index }) {
         className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#d6b65f]/60 bg-gradient-to-br from-[#0a2e6e] via-[#0e3a8a] to-[#06204d] p-5 text-left shadow-[0_16px_32px_-18px_rgba(30,80,180,0.7)] transition-shadow duration-300 hover:shadow-[0_26px_50px_-14px_rgba(214,182,95,0.55)] hover:ring-2 hover:ring-[#d6b65f] sm:p-6 lg:rounded-[24px]"
       >
         {/* faint molecule watermark */}
-        <img
-          src={MOLECULE_IMAGE}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute -bottom-6 -right-6 w-[160px] rotate-12 select-none object-contain opacity-20 transition duration-700 group-hover:rotate-[20deg] group-hover:scale-110 group-hover:opacity-30 sm:w-[200px]"
-        />
+        
 
         {/* gold glow */}
         <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#d6b65f]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
@@ -149,10 +123,6 @@ export default function CategoriesP() {
   return (
     <section id="categories" className="relative isolate overflow-hidden bg-white">
       {/* corner floating molecules */}
-      <Molecule className="-right-8 -top-6 w-[120px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
-      <Molecule className="-left-10 top-[52%] hidden w-[130px] lg:block" delay={1} rotate={-20} blur={1.5} opacity={0.85} flip />
-      <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
-
       <div className="relative mx-auto max-w-[1840px] px-5 pb-12 pt-8 sm:px-[5%] sm:pb-14 sm:pt-10 lg:px-[5.5%] lg:pt-[3%]">
         <motion.div
           initial={{ opacity: 0, y: -20 }}

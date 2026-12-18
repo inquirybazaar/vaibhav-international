@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import ProductCard from "@/components/product/ProductCard"; 
+import ProductCard from "@/components/product/ProductCard";
 import { featuredProducts } from "@/lib/products";
 
 const cats = featuredProducts.map((p) => ({
@@ -23,38 +23,63 @@ const GAP = 2; // space between cards, %
 const VISIBLE = 3;
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
-function Molecule({ className = "", flip = false }) {
-  const nodes = [
-    [40, 40, 16],
-    [120, 80, 22],
-    [190, 36, 14],
-    [250, 100, 26],
-    [330, 60, 18],
-    [380, 140, 12],
-  ];
+/* Fixed values (no Math.random) so server and client render the same markup.
+   [left %, top %, size px, float duration s, delay s, horizontal drift px] */
+const PARTICLES = [
+  [6, 18, 26, 7, 0, 14],
+  [22, 62, 14, 6, 1.2, -10],
+  [38, 28, 38, 9, 0.6, 18],
+  [52, 74, 18, 7.5, 2.1, -14],
+  [66, 14, 12, 5.5, 0.3, 10],
+  [78, 52, 30, 8.5, 1.5, -18],
+  [92, 30, 16, 6.5, 2.6, 12],
+  [14, 88, 20, 8, 0.9, 16],
+  [84, 86, 24, 9.5, 1.8, -12],
+];
+
+/* Soft, drifting "pigment powder" particles. Pure CSS gradients + framer-motion. */
+function FloatingParticles({ className = "", flip = false }) {
+  const reduce = useReducedMotion();
+
   return (
-    <svg
-      viewBox="0 0 420 180"
+    <div
       className={className}
       style={flip ? { transform: "scaleX(-1)" } : undefined}
       aria-hidden="true"
     >
-      <defs>
-        <radialGradient id="mol" cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#bcdcf5" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#5aa3d9" stopOpacity="0.85" />
-        </radialGradient>
-      </defs>
-      <g stroke="#8fbbe0" strokeWidth="5" strokeLinecap="round" opacity="0.8">
-        {nodes.slice(0, -1).map((a, i) => (
-          <line key={i} x1={a[0]} y1={a[1]} x2={nodes[i + 1][0]} y2={nodes[i + 1][1]} />
-        ))}
-      </g>
-      {nodes.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill="url(#mol)" />
+      {PARTICLES.map(([left, top, size, dur, delay, drift], i) => (
+        <motion.span
+          key={i}
+          className="absolute block rounded-full"
+          style={{
+            left: `${left}%`,
+            top: `${top}%`,
+            width: size,
+            height: size,
+            background:
+              "radial-gradient(circle at 35% 30%, #ffffff 0%, #bcdcf5 45%, #5aa3d9 100%)",
+            boxShadow: "0 8px 22px -6px rgba(90,163,217,0.55)",
+          }}
+          initial={false}
+          animate={
+            reduce
+              ? { opacity: 0.7 }
+              : {
+                  y: [0, -26, 0],
+                  x: [0, drift, 0],
+                  scale: [1, 1.15, 1],
+                  opacity: [0.55, 0.95, 0.55],
+                }
+          }
+          transition={{
+            duration: dur,
+            delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
       ))}
-    </svg>
+    </div>
   );
 }
 
@@ -141,21 +166,28 @@ export default function FeaturedProduct() {
 
   return (
     <section id="categories" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
-      {/* soft background shapes */}
-      <div
+      <motion.div
         className="pointer-events-none absolute -right-40 -top-40 h-[320px] w-[320px] rounded-full opacity-50 blur-3xl sm:h-[520px] sm:w-[520px]"
         style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
+        animate={{ scale: [1, 1.08, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div
+      <motion.div
         className="pointer-events-none absolute -bottom-52 right-0 h-[420px] w-[620px] rounded-[50%] opacity-60 blur-2xl"
         style={{ background: "radial-gradient(ellipse, #d6eafa 0%, rgba(214,234,250,0) 70%)" }}
+        animate={{ x: [0, -24, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div
+      <motion.div
         className="pointer-events-none absolute -left-32 bottom-0 h-[320px] w-[520px] rounded-[50%] opacity-50 blur-2xl"
         style={{ background: "radial-gradient(ellipse, #ecf5fd 0%, rgba(236,245,253,0) 70%)" }}
+        animate={{ x: [0, 24, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <Molecule className="pointer-events-none absolute -top-2 right-[-30px] hidden w-[420px] opacity-50 lg:block" flip />
-      <Molecule className="pointer-events-none absolute -bottom-4 -left-16 hidden w-[300px] opacity-40 lg:block" />
+
+      {/* floating particles (replaces the molecule graphics) */}
+      <FloatingParticles className="pointer-events-none absolute right-0 top-0 hidden h-[200px] w-[420px] lg:block" flip />
+      <FloatingParticles className="pointer-events-none absolute bottom-0 left-0 hidden h-[160px] w-[300px] opacity-70 lg:block" />
 
       <div className="relative mx-auto grid max-w-[1760px] items-center gap-8 px-5 sm:px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
         {/* ---------------- heading ---------------- */}

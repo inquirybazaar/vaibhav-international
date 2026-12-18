@@ -131,7 +131,7 @@ export default function Navbar() {
     >
     {/* LEFT 20% NAVBAR GRADIENT */}
 <div
-  className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[30%]
+  className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[60%]
   bg-gradient-to-r
   from-[#173F5B]
   via-[#315B75]
