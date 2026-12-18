@@ -20,8 +20,7 @@ import { company } from "@/lib/company";
 const IMG_MAIN = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPJITiDMVfyVs_REhQZ3T3ioqbsGguDrn7X67ZWeiGaQ&s=10";
 const IMG_TOP = "/about_illustration_1.webp";
 const IMG_BOTTOM = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDYFzei_gHpSjNJm_Mu3IgGOu584IyNe0s08EAm-92LQ&s=10";
-const MOLECULE_IMAGE = "/Animated_Flask.gif";
-
+ 
 /* key facts: big tiles */
 const stats = [
   { icon: MapPin, label: "Based in", value: "Rithala, New Delhi" },
@@ -134,16 +133,7 @@ export default function About() {
               <div className="absolute -bottom-32 right-0 h-[320px] w-[460px] rounded-full bg-[#c8921f]/15 blur-3xl" />
             </div>
 
-            <motion.img
-              src={MOLECULE_IMAGE}
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              animate={reduce ? undefined : { y: [0, -12, 0] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute -top-16 right-10 z-10 hidden w-[84px] select-none sm:block lg:right-16"
-            />
-
+             
             <div className="relative grid gap-10 p-6 text-white sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
               {/* ---------- left: company profile ---------- */}
               <div className="lg:col-span-7">

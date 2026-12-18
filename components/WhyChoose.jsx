@@ -673,8 +673,6 @@ export default function WhyChoose() {
               <SceneBase p="d" />
             </svg>
 
-            {/* YOUR PRODUCT IMAGE */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PRODUCT_IMAGE}
               alt="Venator Tioxide TR92 titanium dioxide"

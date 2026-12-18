@@ -401,7 +401,7 @@ export default function HowWeWork() {
         <div className="mt-10 flex justify-center sm:mt-6">
           <Link
             href="/contact"
-            className="group inline-flex w-full items-center justify-between gap-10 rounded-full bg-[linear-gradient(90deg,#0a2a6b,#123f9c)] py-2 pl-12 pr-2 text-[20px] font-semibold text-white shadow-[0_0_0_4px_#ffffff,0_0_0_5px_#d6e2f5,0_16px_30px_rgba(10,42,107,0.3)] transition hover:brightness-110 sm:w-auto"
+            className="group inline-flex w-full items-center justify-between gap-10 rounded-full bg-[linear-gradient(90deg,#0a2a6b,#123f9c)] py-2 pl-12 pr-2 text-[20px] font-semibold text-white transition hover:brightness-110 sm:w-auto"
           >
             Start Your Enquiry
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ffc247,#f5a000)] text-white transition group-hover:translate-x-0.5">
