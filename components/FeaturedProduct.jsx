@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import ProductCard from "@/components/product/ProductCard";
 import { featuredProducts } from "@/lib/products";
@@ -18,9 +18,9 @@ const SWIPE_PX = 60; // drag distance that moves one card (desktop)
 const FOOTER = 102; // ProductCard height beyond its square image (px): footer + wave + outline
 const IMG_RATIO = 1.02; // ProductCard image height / card width
 const LIFT = 12; // how far the active card rises (px)
-const CARD_W = 32; // card width, % of the slider
+const VISIBLE = 4; // cards shown at once on desktop
 const GAP = 2; // space between cards, %
-const VISIBLE = 3;
+const CARD_W = (100 - GAP * (VISIBLE - 1)) / VISIBLE; // card width, % of the slider (23.5 for 4)
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 /* Fixed values (no Math.random) so server and client render the same markup.
@@ -80,6 +80,21 @@ function FloatingParticles({ className = "", flip = false }) {
         />
       ))}
     </div>
+  );
+}
+
+function ArrowButton({ dir, onClick }) {
+  const Icon = dir < 0 ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      aria-label={dir < 0 ? "Previous product" : "Next product"}
+      onClick={onClick}
+      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-deep shadow-[0_12px_28px_-10px_rgba(14,58,93,0.4)] transition hover:scale-105 hover:bg-gold hover:text-gold-ink ${
+        dir < 0 ? "left-0" : "right-0"
+      }`}
+    >
+      <Icon className="h-5 w-5" strokeWidth={2} />
+    </button>
   );
 }
 
@@ -165,78 +180,84 @@ export default function FeaturedProduct() {
   if (n === 0) return null;
 
   return (
-    <section id="categories" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
+    <section
+      id="categories"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#eef6fd_0%,#ffffff_38%,#ffffff_100%)] py-12 sm:py-14 lg:py-16"
+    >
+      {/* ---------- background pattern ---------- */}
+      {/* glow behind the heading */}
       <motion.div
-        className="pointer-events-none absolute -right-40 -top-40 h-[320px] w-[320px] rounded-full opacity-50 blur-3xl sm:h-[520px] sm:w-[520px]"
-        style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
-        animate={{ scale: [1, 1.08, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="pointer-events-none absolute -bottom-52 right-0 h-[420px] w-[620px] rounded-[50%] opacity-60 blur-2xl"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[-120px] h-[340px] w-[760px] max-w-[140%] -translate-x-1/2 rounded-[50%] opacity-70 blur-3xl"
         style={{ background: "radial-gradient(ellipse, #d6eafa 0%, rgba(214,234,250,0) 70%)" }}
+        animate={{ scale: [1, 1.06, 1] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {/* warm accent glow bottom-right */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 -right-24 h-[360px] w-[520px] rounded-[50%] opacity-50 blur-3xl"
+        style={{ background: "radial-gradient(ellipse, #fde9bd 0%, rgba(253,233,189,0) 70%)" }}
         animate={{ x: [0, -24, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        className="pointer-events-none absolute -left-32 bottom-0 h-[320px] w-[520px] rounded-[50%] opacity-50 blur-2xl"
-        style={{ background: "radial-gradient(ellipse, #ecf5fd 0%, rgba(236,245,253,0) 70%)" }}
-        animate={{ x: [0, 24, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
 
-      {/* floating particles (replaces the molecule graphics) */}
-      <FloatingParticles className="pointer-events-none absolute right-0 top-0 hidden h-[200px] w-[420px] lg:block" flip />
-      <FloatingParticles className="pointer-events-none absolute bottom-0 left-0 hidden h-[160px] w-[300px] opacity-70 lg:block" />
+      {/* floating particles in the lower corners, clear of the heading */}
+      <FloatingParticles className="pointer-events-none absolute bottom-0 left-0 hidden h-[180px] w-[320px] opacity-70 lg:block" />
+      <FloatingParticles className="pointer-events-none absolute bottom-0 right-0 hidden h-[180px] w-[320px] opacity-70 lg:block" flip />
 
-      <div className="relative mx-auto grid max-w-[1760px] items-center gap-8 px-5 sm:px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
-        {/* ---------------- heading ---------------- */}
-        <Reveal direction="left" className="lg:pl-2">
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0e3a5d] sm:px-4 sm:py-2 sm:text-[12px] sm:tracking-[0.22em]">
-            <span className="h-2 w-2 rounded-full bg-brand-700" />
-            Featured Products
+      <div className="relative flex w-full flex-col items-center px-5 sm:px-[4%] lg:px-[2%]">
+        {/* ---------------- heading (centred, on top) ---------------- */}
+        <Reveal direction="up" className="mx-auto flex w-full max-w-[1100px] flex-col items-center text-center">
+          {/* badge */}
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-white py-1.5 pl-2 pr-4 shadow-[0_8px_20px_-10px_rgba(14,58,93,0.35)] sm:py-2 sm:pr-5">
+            <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gold/15 sm:h-7 sm:w-7">
+              <span className="absolute inset-0 rounded-full bg-gold/25 motion-safe:animate-ping" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
+            </span>
+            <span className="text-[12px] font-semibold uppercase leading-none tracking-[0.16em] text-[#0e3a5d] sm:text-[13px] sm:tracking-[0.18em]">
+              Featured Products
+            </span>
           </span>
 
+          {/* exactly two lines: each line never wraps, font scales with the viewport */}
           <h2
-            className="mt-5 text-[30px] leading-[1.1] text-black-800 sm:mt-8 sm:text-[44px] sm:leading-[1.05] lg:mb-10 lg:text-[clamp(30px,2.5vw,42px)]"
-            style={{ fontWeight: 500 }}
+            className="mt-5 leading-[1.12] text-black-800 sm:mt-6"
+            style={{ fontWeight: 500, fontSize: "clamp(20px, 4.6vw, 54px)" }}
           >
-            Premium Titanium
-            <br />
-            Dioxide Grades
-            <br />
-            <span className="italic text-brand-700" style={{ fontWeight: 600, fontSize: "1.12em" }}>
+            <span className="block whitespace-nowrap">Premium Titanium Dioxide Grades</span>
+            <span
+              className="block whitespace-nowrap italic text-brand-700"
+              style={{ fontWeight: 600, fontSize: "1.08em" }}
+            >
               for Every Need
             </span>
           </h2>
 
-          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-[#52667d] sm:text-[15px] sm:leading-[1.65] lg:max-w-[320px]">
+          {/* divider */}
+          <div className="mt-5 flex items-center gap-3" aria-hidden="true">
+            <span className="h-px w-14 bg-gradient-to-r from-transparent to-gold sm:w-20" />
+            <span className="h-2.5 w-2.5 rotate-45 bg-gold" />
+            <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold sm:w-20" />
+          </div>
+
+          <p className="mt-5 max-w-[620px] text-[14.5px] leading-[1.6] text-[#52667d] sm:text-[16px] sm:leading-[1.65]">
             Top rutile and anatase TiO2 grades from Kronos, Tronox, Venator, DuPont and more – for paints, plastics, inks and masterbatch.
           </p>
-
-          <Link
-            href="/products?category=titanium-dioxide"
-            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-gold py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-gold-ink shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-6 sm:text-[14px]"
-          >
-            View All Products
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
-              <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
-            </span>
-          </Link>
         </Reveal>
 
-        {/* ---------------- slider ---------------- */}
-        <Reveal direction="right" duration={0.9} className="min-w-0">
+        {/* ---------------- slider (full width, below) ---------------- */}
+        <Reveal direction="up" duration={0.9} className="mt-10 w-full min-w-0 sm:mt-12 lg:mt-14">
           {/* desktop */}
           <div
-            className="relative hidden lg:block"
+            className="relative mx-auto hidden w-full max-w-[1560px] lg:block"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
             <div
               ref={stageRef}
-              className="relative cursor-grab select-none active:cursor-grabbing [&_*]:active:cursor-grabbing"
-              style={{ height: cardH + LIFT * 2, width: "calc(100% - 64px)", touchAction: "pan-y" }}
+              className="relative mx-auto cursor-grab select-none active:cursor-grabbing [&_*]:active:cursor-grabbing"
+              style={{ height: cardH + LIFT * 2, width: "calc(100% - 112px)", touchAction: "pan-y" }}
               onPointerDown={onPointerDown}
               onPointerUp={onPointerUp}
               onDragStart={(e) => e.preventDefault()}
@@ -250,8 +271,10 @@ export default function FeaturedProduct() {
             >
               {cats.map((c, i) => {
                 const pos = (i - active + n) % n;
-                // the card that just left waits off-stage on the left
-                const slot = pos === n - 1 ? -1 : Math.min(pos, VISIBLE);
+                // the card that just left waits off-stage on the left, but only
+                // when there is a spare card; otherwise every card stays visible
+                const hasSpare = n > VISIBLE;
+                const slot = hasSpare && pos === n - 1 ? -1 : Math.min(pos, VISIBLE);
                 const visible = slot >= 0 && slot < VISIBLE;
                 return (
                   <motion.div
@@ -277,15 +300,10 @@ export default function FeaturedProduct() {
               })}
             </div>
 
-            <button
-              aria-label="Next product"
-              onClick={() => go(1)}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-deep shadow-[0_12px_28px_-10px_rgba(14,58,93,0.4)] transition hover:scale-105 hover:bg-gold hover:text-gold-ink"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={2} />
-            </button>
+            <ArrowButton dir={-1} onClick={() => go(-1)} />
+            <ArrowButton dir={1} onClick={() => go(1)} />
 
-            <div className="mt-3 flex items-center justify-center gap-2.5">
+            <div className="mt-4 flex items-center justify-center gap-2.5">
               {cats.map((c, i) => (
                 <button
                   key={c.id}
@@ -339,6 +357,19 @@ export default function FeaturedProduct() {
               ))}
             </div>
           </div>
+        </Reveal>
+
+        {/* ---------------- CTA (centred, under the slider) ---------------- */}
+        <Reveal direction="up" className="mt-8 flex w-full justify-center sm:mt-10">
+          <Link
+            href="/products?category=titanium-dioxide"
+            className="group inline-flex max-w-full items-center gap-3 rounded-full bg-gold py-1.5 pl-6 pr-1.5 text-[14px] font-medium text-gold-ink shadow-[0_16px_30px_-12px_rgba(14,58,93,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(14,58,93,0.75)] sm:pl-7 sm:text-[15px]"
+          >
+            View All Products
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
+              <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
+            </span>
+          </Link>
         </Reveal>
       </div>
     </section>

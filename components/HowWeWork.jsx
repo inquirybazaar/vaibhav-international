@@ -193,6 +193,7 @@ const steps = [
 ];
 
 const HEX = "polygon(50% 0%, 100% 14%, 100% 84%, 50% 100%, 0% 84%, 0% 14%)";
+const GOLD = "#f5a623";
 
 /* Dotted arc that sweeps over each card, with a dot at either end */
 function Arc() {
@@ -244,50 +245,140 @@ function Connector() {
   );
 }
 
+/* Number badge pinned on the hexagon apex, with a white halo ring */
+function NumberBadge({ n }) {
+  return (
+    <div className="absolute left-1/2 top-0 z-30 -translate-x-1/2">
+      <span className="relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white shadow-[0_8px_18px_rgba(8,40,107,0.28)]">
+        {/* soft gold glow behind the badge */}
+        <span
+          aria-hidden="true"
+          className="absolute -inset-1 -z-10 rounded-full bg-[radial-gradient(circle,rgba(245,166,35,0.45),transparent_70%)]"
+        />
+        <span
+          className="flex h-[50px] w-[50px] items-center justify-center rounded-full border-[3px] text-[20px] font-extrabold tracking-wide text-white shadow-[inset_0_2px_4px_rgba(255,255,255,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-105"
+          style={{
+            borderColor: GOLD,
+            backgroundImage: "linear-gradient(160deg,#2a63d0,#08286b)",
+          }}
+        >
+          {String(n).padStart(2, "0")}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/* Icon medallion: gives the artwork a clean stage inside the narrow apex */
+function IconMedallion({ Art }) {
+  return (
+    <div className="relative mx-auto flex h-[112px] w-[112px] items-center justify-center">
+      {/* dashed orbit ring, turns gently on hover */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#9ec0f0] transition-transform duration-700 motion-safe:group-hover:rotate-90"
+      />
+      {/* medallion disc */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-[9px] rounded-full border-2 border-white shadow-[0_10px_18px_rgba(20,60,140,0.18),inset_0_-6px_10px_rgba(59,130,230,0.12)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 35% 28%, #ffffff 0%, #eaf2fd 60%, #d8e7fa 100%)",
+        }}
+      />
+      {/* little gold sparkle dot */}
+      <span
+        aria-hidden="true"
+        className="absolute right-[6px] top-[10px] h-[9px] w-[9px] rounded-full shadow-[0_0_0_3px_rgba(245,166,35,0.25)]"
+        style={{ backgroundColor: GOLD }}
+      />
+      <div className="relative h-[70px] w-[78px] drop-shadow-[0_6px_6px_rgba(20,60,140,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-110">
+        <Art />
+      </div>
+    </div>
+  );
+}
+
 function Step({ step, index }) {
   const { Art } = step;
   const last = index === steps.length - 1;
 
   return (
-    <li className="relative flex flex-col items-center pt-12 lg:pt-14">
+    <li className="group relative flex flex-col items-center pt-14 transition-transform duration-300 motion-safe:hover:-translate-y-1">
       <Arc />
 
-      {/* number badge */}
-      <span className="absolute left-1/2 top-0 z-30 flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-[#f5a623] bg-[linear-gradient(160deg,#1c4fb8,#08286b)] text-[22px] font-bold text-white shadow-[0_6px_14px_rgba(8,40,107,0.4)]">
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      <NumberBadge n={index + 1} />
 
-      {/* card: orange rim sits behind the white hexagon */}
       <div className="relative w-full max-w-[320px] drop-shadow-[0_16px_18px_rgba(20,60,140,0.22)] lg:max-w-none">
-        {/* orange rim */}
+        {/* gold underlay (the "lip" under the card) */}
         <div
-          className="absolute inset-0 translate-y-[9px] bg-[linear-gradient(180deg,#ffb531,#f59a12)]"
-          style={{ clipPath: HEX }}
+          className="absolute inset-0 translate-y-[9px]"
+          style={{ clipPath: HEX, backgroundColor: GOLD }}
         />
-        {/* thin blue outline so the hexagon reads against the background */}
-        <div className="relative bg-[#cfdcf2] p-[1.5px]" style={{ clipPath: HEX }}>
+
+        {/* gradient border: cool blue on top fading to warm gold at the base */}
+        <div
+          className="relative p-[1.5px]"
+          style={{
+            clipPath: HEX,
+            backgroundImage:
+              "linear-gradient(170deg,#8fb2e8 0%,#dbe6f7 45%,#f7c76b 100%)",
+          }}
+        >
           <div
-            className="bg-[linear-gradient(180deg,#ffffff_0%,#f3f7fd_100%)] px-6 pb-14 pt-10 text-center lg:min-h-[340px]"
+            className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3f7fd_100%)] px-6 pb-14 pt-12 text-center lg:min-h-[360px]"
             style={{ clipPath: HEX }}
           >
-            <div className="mx-auto h-[84px] w-[96px] drop-shadow-[0_10px_10px_rgba(20,60,140,0.25)]">
-              <Art />
-            </div>
-
-            <h3
-              className="mt-2 text-[21px] font-bold leading-[1.15] text-[#0a2a6b]"
-              style={{ fontFamily: "inherit" }}
+            {/* upper-part wash: light-blue glow that fades down, follows the hex apex */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[55%]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(120% 90% at 50% 0%, #cfe0f9 0%, rgba(207,224,249,0.55) 38%, rgba(255,255,255,0) 75%)",
+              }}
+            />
+            {/* fine gold hairline hugging the top edges of the hexagon */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
             >
-              {step.title[0]}
-              <br />
-              {step.title[1]}
-            </h3>
+              <polyline
+                points="2,14.5 50,2.5 98,14.5"
+                fill="none"
+                stroke={GOLD}
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
 
-            <span className="mx-auto mt-3 block h-[3px] w-[50px] rounded-full bg-[#f5a623]" />
+            <div className="relative">
+              <IconMedallion Art={Art} />
 
-            <p className="mx-auto mt-3 max-w-[230px] text-[14.5px] leading-[1.45] text-[#444b57]">
-              {step.desc}
-            </p>
+              <h3
+                className="mt-4 text-[21px] font-bold leading-[1.15] text-[#0a2a6b]"
+                style={{ fontFamily: "inherit" }}
+              >
+                {step.title[0]}
+                <br />
+                {step.title[1]}
+              </h3>
+
+              <span
+                className="mx-auto mt-3 block h-[3px] w-[50px] rounded-full transition-all duration-300 group-hover:w-[72px]"
+                style={{ backgroundColor: GOLD }}
+              />
+
+              <p className="mx-auto mt-3 max-w-[230px] text-[14.5px] leading-[1.45] text-[#444b57]">
+                {step.desc}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -305,7 +396,7 @@ export default function HowWeWork() {
   return (
     <section
       id="how-we-work"
-      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#f4f8fe_0%,#ffffff_45%,#f1f6fd_100%)]" 
+      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#f4f8fe_0%,#ffffff_45%,#f1f6fd_100%)]"
     >
       <svg
         aria-hidden="true"
@@ -371,7 +462,6 @@ export default function HowWeWork() {
           <h2 style={{ fontFamily: "inherit" }} className="mt-5 text-[30px] font-bold leading-[1.15] tracking-tight text-[#0a2a6b] sm:text-[44px] lg:text-[58px]">
             A Simple Process,
             <span className="relative mt-1 block">
-            
               <em className="font-bold italic">
                 <span className="text-[#f5a623]">From </span>
                 <span className="text-[#0a2a6b]">Enquiry to Delivery</span>

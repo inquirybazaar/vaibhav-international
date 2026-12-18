@@ -16,7 +16,7 @@ const playfair = Playfair_Display({
 
 const PRODUCT_IMAGE = "/rutile-grade-titanium-dioxide_gc.png";
 
-const PRODUCT_BOX = [640, 520, 620, 325];
+const PRODUCT_BOX = [640, 561.6, 620, 325]; // top raised 8% (520 -> 561.6)
 
 const H = 840;
 
@@ -827,7 +827,6 @@ export default function WhyChoose() {
             <svg viewBox="540 440 830 440" className="h-auto w-full" aria-hidden>
               <SceneBase p="m" />
             </svg>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PRODUCT_IMAGE}
               alt="Venator Tioxide TR92 titanium dioxide"

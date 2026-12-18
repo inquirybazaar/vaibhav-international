@@ -94,7 +94,6 @@ export default function ProductCard({ product, featured = false, lightFooter = f
             </div>
             <span className="sr-only">{product.name}</span>
 
-            {/* Footer: wave + icon tile, name, grade/type, arrow */}
             <div className="relative z-10 mt-auto">
               <svg
                 aria-hidden="true"
@@ -106,10 +105,7 @@ export default function ProductCard({ product, featured = false, lightFooter = f
               </svg>
 
               <div
-                className={`-mt-px flex items-center gap-3 px-4 pb-5 pt-2 sm:gap-4 sm:px-5 ${
-                  dark
-                    ? "bg-gradient-to-b from-[#0b3a8c] to-[#082a6b] text-white"
-                    : "bg-gradient-to-b from-[#e4eefc] to-[#dbe8fb] text-[#0c2452]"
+                className={`-mt-px flex items-center gap-3 px-4 pb-5 pt-2 sm:gap-4 sm:px-5 bg-gold
                 }`}
               >
                 <span
