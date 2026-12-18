@@ -52,7 +52,7 @@ export default function About() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="about" className="relative bg-white py-16 lg:py-24">
+    <section id="about" className="relative bg-white py-10 lg:py-14">
             <div className="relative mx-auto max-w-[1840px] px-2 pb-12 pt-8 sm:px-[3%] sm:pb-14 sm:pt-10 lg:px-[3.5%] lg:pt-[3%]">
         {/* Top: text left, image collage right */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
