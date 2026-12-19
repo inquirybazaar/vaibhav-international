@@ -1,290 +1,263 @@
 "use client";
 
-import Link from "next/link";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/pagination";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Boxes,
-  FileStack,
+  FlaskConical,
+  Droplet,
   Footprints,
-  Factory,
-  PaintBucket,
-  Printer,
+  Layers,
+  PaintRoller,
+  Recycle,
   Shirt,
 } from "lucide-react";
-import Img from "@/components/ui/Img";
-import { categoryById, categoryCoverImages } from "@/lib/products";
-import { motion, useReducedMotion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, FreeMode, Pagination } from "swiper/modules";
 
-const industries = [
+
+const INDUSTRIES = [
   {
-    slug: "paints-coatings",
-    name: "Paints & Coatings",
+    no: "01",
+    title: "Paints & Coatings",
     desc: "Opacity, brightness and durability for decorative, industrial and protective coatings.",
-    categories: ["titanium-dioxide", "pigment-powder", "oxide-powder", "carbon-black"],
-    icon: PaintBucket,
-    image: null,
+    chip: "Titanium Dioxide",
+    icon: PaintRoller,
+    image: "/industries/paints-coatings_.png",
+    arc: "light",
+    href: "#products",
   },
   {
-    slug: "plastics",
-    name: "Plastics",
+    no: "02",
+    title: "Plastics",
     desc: "Colour and masterbatch solutions for films, moulded parts, pipes and packaging.",
-    categories: ["titanium-dioxide", "pigment-powder", "carbon-black", "solvent-dyes"],
-    icon: Boxes,
-    image: null,
+    chip: "Titanium Dioxide",
+    icon: Recycle,
+    image: "/industries/plastics_n.png",
+    arc: "blue",
+    href: "#products",
   },
   {
-    slug: "printing-inks",
-    name: "Printing Inks",
+    no: "03",
+    title: "Printing Inks",
     desc: "Consistent shade and colour strength for packaging, offset, flexo and gravure inks.",
-    categories: ["pigment-powder", "carbon-black", "titanium-dioxide", "anatase-titanium"],
-    icon: Printer,
-    image: null,
+    chip: "Titanium Dioxide",
+    icon: Droplet,
+    image: "/industries/printing-inks_v.png",
+    arc: "light",
+    href: "#products",
   },
   {
-    slug: "paper-laminates",
-    name: "Paper & Laminates",
+    no: "04",
+    title: "Paper & Laminates",
     desc: "Whiteness and opacity for decor paper, coated paper and high-pressure laminates.",
-    categories: ["titanium-dioxide", "anatase-titanium"],
-    icon: FileStack,
-    image: null,
+    chip: "Titanium Dioxide",
+    icon: Layers,
+    image: "/industries/paper-laminates_v.png",
+    arc: "light",
+    href: "#products",
   },
   {
-    slug: "textile",
-    name: "Textile Industry",
+    no: "05",
+    title: "Textile Industry",
     desc: "Bright, high-yield shades for dyeing acrylic fibres and other textile processes.",
-    categories: ["cationic-dyes"],
+    chip: "Titanium Dioxide",
     icon: Shirt,
-    image: null,
+    image: "/industries/textile_v.png",
+    arc: "blue",
+    href: "#products",
   },
   {
-    slug: "rubber-footwear",
-    name: "Rubber & Footwear",
+    no: "06",
+    title: "Rubber & Footwear",
     desc: "Durable colour and reinforcement for soles, tyres, hoses and moulded rubber goods.",
-    categories: ["carbon-black", "oxide-powder", "anatase-titanium"],
+    chip: "Titanium Dioxide",
     icon: Footprints,
-    image: null,
+    image: "/industries/rubber-footwear.png",
+    arc: "light",
+    href: "#products",
   },
-].map((it) => {
-  const valid = it.categories.filter((id) => categoryById[id]);
-  // custom image first, otherwise the first category that has a product photo
-  const fallback =
-    valid.map((id) => categoryCoverImages(id)).find((imgs) => imgs && imgs.length) || [];
-  return {
-    ...it,
-    // drop any id that is missing from lib/products so a rename never breaks the page
-    chips: valid.map((id) => ({ id, label: categoryById[id].label })),
-    bg: it.image ? [it.image, ...fallback] : fallback,
-  };
-});
+];
 
-function CardBody({ item, index }) {
-  const Icon = item.icon;
-  const primary = item.chips[0]?.id;
-  const href = primary ? `/products?category=${primary}` : "/products";
+const ARC = {
+  light: "bg-gradient-to-br from-[#e3edfa] via-[#d3e3f7] to-[#bcd3f1]",
+  blue: "bg-gradient-to-br from-[#2a6fe0] via-[#1b56c4] to-[#0f3d96]",
+};
 
-  return (
-    <div className="group relative isolate flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-[#0a2e6e] p-5 shadow-[0_16px_32px_-20px_rgba(30,80,180,0.5)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_26px_44px_-18px_rgba(30,80,180,0.6)] sm:min-h-[380px] sm:p-6">
-      {/* ---- background image + colour overlay (sit behind all content) ---- */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        {item.bg.length > 0 && (
-          <Img
-            src={item.bg}
-            alt=""
-            draggable={false}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-          />
-        )}
-        {/* darkening gradient keeps the text readable on any photo */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a2e6e] via-[#0a2e6e]/75 to-[#0a2e6e]/30 transition-opacity duration-500" />
-        {/* gold tint on hover */}
-        <div className="absolute inset-0 bg-[#d6b65f]/0 mix-blend-soft-light transition duration-500 group-hover:bg-[#d6b65f]/25" />
-      </div>
-
-      <div className="flex items-start justify-between">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-sm transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e] sm:h-16 sm:w-16">
-          <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.5} />
-        </span>
-        <span className="font-serif text-[30px] font-semibold leading-none text-white/30 sm:text-[36px]">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-
-      {/* push the text block to the lower part of the card so the image shows on top */}
-      <div className="mt-auto pt-16">
-        <h3 className="font-serif text-[21px] font-semibold leading-[1.15] text-white sm:text-[23px]">
-          {/* stretched link: the whole card is clickable, chips sit above it.
-              (h3 must NOT be `relative`, otherwise the ::after only covers the heading) */}
-          <Link
-            href={href}
-            className="after:absolute after:inset-0 after:z-10 after:content-['']"
-          >
-            {item.name}
-          </Link>
-        </h3>
-        <div className="mt-3 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-500 group-hover:w-16" />
-
-        <p className="mt-3 text-[14.5px] leading-[1.6] text-white/85">{item.desc}</p>
-
-        <div className="relative z-20 mt-4 flex flex-wrap gap-2">
-          {item.chips.map((chip) => (
-            <Link
-              key={chip.id}
-              href={`/products?category=${chip.id}`}
-              className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
-            >
-              {chip.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="pointer-events-none flex items-center justify-between pt-6">
-          <span className="text-[14px] font-semibold text-white">Explore products</span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f]">
-            <ArrowRight className="h-4 w-4" />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* Grid card (tablet / desktop) — animates in on scroll */
 function IndustryCard({ item, index }) {
+  const Icon = item.icon;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
+    <motion.article
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.08 }}
-      className="h-full"
+      className="group relative h-[300px] overflow-hidden rounded-[28px] border-[3px] border-white bg-gradient-to-br from-white via-[#f7faff] to-[#e9f1fc] shadow-[0_14px_34px_-14px_rgba(30,80,180,0.45),0_0_0_1px_rgba(190,210,240,0.8)]"
     >
-      <CardBody item={item} index={index} />
-    </motion.div>
-  );
-}
+      {/* backdrop arc behind the image */}
+      <div
+        aria-hidden
+        className={`absolute -right-[18%] -top-[14%] h-[135%] w-[62%] rounded-[50%] ${ARC[item.arc]}`}
+      />
 
-/* Mobile slider: cards auto-advance and can also be swiped by hand */
-function IndustrySlider() {
-  const reduceMotion = useReducedMotion();
+      {/* your custom image */}
+      {item.image && (
+        <img
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          onError={(e) => (e.currentTarget.style.display = "none")}
+          className="absolute bottom-6 -right-10 top-[40px] z-[10] h-full w-[62%] object-contain object-center transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+      )}
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55 }}
-      className="-mx-4 sm:hidden"
-      style={{
-        "--swiper-pagination-color": "#c28d3b",
-        "--swiper-pagination-bullet-inactive-color": "#e6cf9a",
-        "--swiper-pagination-bullet-inactive-opacity": "1",
-        "--swiper-pagination-bullet-horizontal-gap": "4px",
-      }}
-    >
-      <Swiper
-        modules={[Autoplay, FreeMode, Pagination]}
-        slidesPerView={1.15}
-        spaceBetween={14}
-        slidesOffsetBefore={16}
-        slidesOffsetAfter={16}
-        speed={700}
-        rewind // after the last card, glide back to the first
-        autoplay={
-          reduceMotion
-            ? false
-            : {
-                delay: 3200,
-                disableOnInteraction: false, // resume after the user swipes
-                pauseOnMouseEnter: true,
-              }
-        }
-        freeMode={{ enabled: true, sticky: true, momentumRatio: 0.6 }}
-        grabCursor
-        pagination={{ el: ".industries-pagination", clickable: true }}
-        breakpoints={{ 480: { slidesPerView: 1.4 } }}
-        className="!pb-6 !pt-1"
+      {/* blue bottom bar with rising curve */}
+      <svg
+        aria-hidden
+        viewBox="0 0 436 110"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 z-[2] h-[110px] w-full"
       >
-        {industries.map((item, i) => (
-          <SwiperSlide key={item.slug} className="!h-auto">
-            <CardBody item={item} index={i} />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+       <defs>
+  <linearGradient id={`bar-${item.no}`} x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stopColor="#e9c25a" />
+    <stop offset="0.5" stopColor="#d4a22a" />
+    <stop offset="1" stopColor="#f0d27e" />
+  </linearGradient>
+</defs>
+<path
+  d="M0 58 H125 C175 58 197 42 215 16 C224 3 235 -2 247 -6 C247 40 255 85 285 110 H0 Z"
+  fill={`url(#bar-${item.no})`}
+/>
+      </svg>
 
-      <div className="industries-pagination mt-1 flex justify-center" />
-    </motion.div>
+      {/* text column */}
+      <div className="relative z-[3] w-[62%] px-7 pt-6">
+      <div className="flex flex-row items-center gap-3">
+  <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#2269dc] to-[#0a3a96] text-white shadow-[0_10px_22px_-8px_rgba(10,58,150,0.7)]">
+    <Icon className="h-[34px] w-[34px]" strokeWidth={1.8} />
+  </span>
+
+  <span className="inline-flex whitespace-nowrap rounded-full bg-[#cfe0f7] px-4 py-1.5 text-[13.5px] font-semibold text-[#123a80]">
+    {item.chip}
+  </span>
+</div>
+
+        <h3 className="mt-3.5 whitespace-nowrap text-[26px] font-extrabold leading-tight tracking-tight text-[#0b1f4d]">
+          {item.title}
+        </h3>
+        <p className="mt-1.5 max-w-[240px] text-[14.5px] font-medium leading-[1.35] text-[#33405a]">
+          {item.desc}
+        </p>
+
+      </div>
+
+      {/* number */}
+      <span className="absolute left-[56%] top-3 z-[3] select-none text-[42px] font-extrabold leading-none tracking-tight text-[#b4cbee]">
+        {item.no}
+      </span>
+
+      {/* explore link */}
+      <a
+  href={item.href}
+  className="absolute bottom-0 left-0 z-[4] flex h-[52px] items-center gap-5 pl-7 text-[16px] font-semibold text-[#14161c]"
+>
+  Explore Products
+  <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#14161c] text-white transition-transform group-hover:translate-x-1">
+    <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.4} />
+  </span>
+</a>
+    </motion.article>
   );
 }
 
 export default function Industries() {
   return (
-    <section id="industries" className="relative isolate overflow-hidden bg-[#f6faff]">
-      {/* background shapes */}
+    <section
+      id="industries"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#e9f1fc] via-[#f6f9fe] to-[#eaf2fc]"
+    >
+      {/* soft left swoosh */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 -top-32 h-[320px] w-[320px] rounded-full opacity-60 blur-3xl sm:h-[460px] sm:w-[460px]"
-        style={{ background: "radial-gradient(circle, #dcecfa 0%, rgba(220,236,250,0) 70%)" }}
+        aria-hidden
+        className="pointer-events-none absolute -left-[30%] top-[6%] -z-10 h-[80%] w-[70%] rounded-[50%] bg-white/45"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -right-32 h-[360px] w-[520px] rounded-[50%] opacity-60 blur-3xl"
-        style={{ background: "radial-gradient(ellipse, #e4eefb 0%, rgba(228,238,251,0) 70%)" }}
-      />
+      {/* bottom-right blue + gold swoosh */}
+      <svg
+        aria-hidden
+        viewBox="0 0 800 170"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute bottom-0 right-0 -z-10 h-[120px] w-[60%] sm:h-[150px]"
+      >
+        <defs>
+          <linearGradient id="ind-gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#e9c25a" stopOpacity="0" />
+            <stop offset="0.4" stopColor="#d4a22a" />
+            <stop offset="1" stopColor="#f0d27e" />
+          </linearGradient>
+          <linearGradient id="ind-blue" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#0a3f9e" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#0a3f9e" />
+            <stop offset="1" stopColor="#0b2f78" />
+          </linearGradient>
+        </defs>
+        <path d="M0 170 C330 165 650 120 800 18 V170 Z" fill="url(#ind-blue)" />
+        <path
+          d="M0 170 C330 165 650 120 800 18"
+          fill="none"
+          stroke="url(#ind-gold)"
+          strokeWidth="5"
+        />
+      </svg>
 
-      <div className="relative mx-auto max-w-[1760px] px-4 py-12 sm:px-[5%] sm:py-16 lg:px-[5.5%] lg:py-20">
+      <div className="mx-auto max-w-[1840px] px-5 pb-28 pt-10 sm:px-[4%] sm:pb-32 lg:px-[3%]">
         {/* ---------- heading ---------- */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mx-auto max-w-[760px] text-center"
+          className="mx-auto max-w-[900px] text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#1b3f8b] shadow-sm sm:px-4 sm:py-2 sm:text-[13px]">
-            <Factory className="h-4 w-4 text-[#c8921f]" />
-            Industries We Serve
-          </span>
+          <div className="flex items-center justify-center gap-4">
+            <span className="hidden h-[2px] w-14 bg-gradient-to-r from-transparent to-[#d4a22a] sm:block" />
+            <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#b9cdea] bg-[#dfeafb] px-5 py-2.5 text-[18px] font-bold text-[#0b1f4d] shadow-[0_6px_16px_-8px_rgba(30,80,180,0.5)] sm:px-6 sm:text-[20px]">
+              <FlaskConical className="h-[22px] w-[22px]" strokeWidth={1.8} />
+              Industries We Serve
+            </span>
+            <span className="hidden h-[2px] w-14 bg-gradient-to-l from-transparent to-[#d4a22a] sm:block" />
+          </div>
 
-        <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
-  <span className="block sm:whitespace-nowrap">
-    Trusted Colour &amp; Chemical Supply
-  </span>
-  
-</h2>
-          <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">
+          <h2 className="mt-7 text-balance text-[34px] font-extrabold leading-[1.1] tracking-tight text-[#0b1f5c] sm:text-[52px] lg:text-[clamp(44px,4.4vw,68px)]">
+            Trusted Colour &amp;{" "}
+            <span className="bg-gradient-to-b from-[#f0cf70] via-[#c8921f] to-[#e2b847] bg-clip-text text-transparent [filter:drop-shadow(0_2px_1px_rgba(120,80,0,0.25))]">
+              Chemical Supply
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-[720px] text-[15px] font-medium leading-[1.55] text-[#33405a] sm:text-[18px]">
             From coatings and plastics to textiles and footwear, we supply the pigments, dyes and
             chemical powders that manufacturers rely on every day.
           </p>
         </motion.div>
 
-        {/* ---------- cards: slider on mobile ---------- */}
-        <div className="mt-8 sm:hidden">
-          <IndustrySlider />
-        </div>
-
-        {/* ---------- cards: grid from sm up ---------- */}
-        <div className="mt-12 hidden grid-cols-2 gap-5 sm:grid lg:grid-cols-3 lg:gap-6">
-          {industries.map((item, i) => (
-            <IndustryCard key={item.slug} item={item} index={i} />
+        {/* ---------- cards ---------- */}
+        <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {INDUSTRIES.map((item, i) => (
+            <IndustryCard key={item.no} item={item} index={i} />
           ))}
         </div>
 
-        {/* ---------- CTA ---------- */}
-        <div className="mt-8 flex justify-center sm:mt-12">
-          <Link
-            href="/products"
-            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-gold py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-gold-ink shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:brightness-105 sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+        {/* ---------- browse all ---------- */}
+        <div className="mt-14 flex items-center justify-center gap-5 sm:mt-16">
+          <span className="hidden h-[3px] w-[130px] bg-gradient-to-r from-transparent to-[#1d4ed8] sm:block" />
+          <a
+            href="#products"
+            className="group inline-flex items-center gap-6 rounded-full border border-[#e6c566] bg-gradient-to-b from-[#f3d57f] via-[#dcae36] to-[#e9c460] py-2 pl-10 pr-2.5 text-[20px] font-extrabold text-[#14161c] shadow-[0_14px_30px_-10px_rgba(170,120,10,0.55),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:brightness-105 sm:text-[26px]"
           >
             Browse All Products
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gold-deep transition group-hover:translate-x-0.5">
-              <ArrowRight className="h-4 w-4" />
+            <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white text-[#14161c] shadow-md transition-transform group-hover:translate-x-1">
+              <ArrowRight className="h-6 w-6" strokeWidth={2.6} />
             </span>
-          </Link>
+          </a>
+          <span className="hidden h-[3px] w-[130px] bg-gradient-to-l from-transparent to-[#1d4ed8] sm:block" />
         </div>
       </div>
     </section>
