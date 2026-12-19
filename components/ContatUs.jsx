@@ -20,6 +20,10 @@ const CONTACT = {
   address: company.address,
 };
 
+// Keyless Google Maps embed, driven by the address. For an exact pin, paste the
+// src from Google Maps > Share > Embed a map and use it here instead.
+const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT.address)}&output=embed`;
+
 const INFO = [
   { icon: Phone, label: "Call us", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
   { icon: Mail, label: "Email us", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
@@ -139,6 +143,18 @@ export default function ContactUs() {
                 );
               })}
             </ul>
+
+            {/* ---------- map ---------- */}
+            <div className="mt-7 flex-1 overflow-hidden rounded-[18px] border border-white/15 bg-white/5 shadow-inner">
+              <iframe
+                title="Our location on Google Maps"
+                src={MAP_SRC}
+                className="block h-[260px] w-full border-0 sm:h-[300px] lg:h-full lg:min-h-[260px]"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </motion.aside>
 
           {/* ---------- form ---------- */}
