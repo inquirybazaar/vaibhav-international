@@ -232,7 +232,7 @@ export default function About() {
 
                   <Link
                     href="/products"
-                    className="group mt-6 inline-flex items-center gap-3 rounded-full bg-[#c8921f] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-brand-900 transition hover:bg-[#d9a232]"
+                    className="group mt-6 inline-flex items-center gap-3 rounded-full bg-gold py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-brand-900 transition hover:bg-[#d9a232]"
                   >
                     See all products
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-brand-900 transition group-hover:translate-x-0.5">
