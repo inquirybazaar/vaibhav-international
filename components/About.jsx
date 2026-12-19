@@ -8,6 +8,7 @@ import {
   Briefcase,
   Factory,
   FileCheck2,
+  FlaskConical,
   Globe,
   IndianRupee,
   MapPin,
@@ -53,6 +54,13 @@ export default function About() {
   return (
     <section id="about" className="relative bg-white py-10 lg:py-14">
             <div className="relative mx-auto max-w-[1840px] px-2 pb-12 pt-8 sm:px-[3%] sm:pb-14 sm:pt-10 lg:px-[3.5%] lg:pt-[3%]">
+                  <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#1b3f8b] shadow-sm backdrop-blur sm:px-4 sm:py-2 sm:text-[13px]">
+                <FlaskConical className="h-4 w-4 text-[#c8921f]" />
+               About Us
+              </span>
+              <span className="hidden h-px w-24 bg-brand-700 sm:block" />
+            </div>
         {/* Top: text left, image collage right */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal direction="up" className="lg:col-span-5">

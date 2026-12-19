@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, FlaskConical } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import ProductCard from "@/components/product/ProductCard";
 import { featuredProducts } from "@/lib/products";
@@ -210,15 +210,13 @@ export default function FeaturedProduct() {
         {/* ---------------- heading (centred, on top) ---------------- */}
         <Reveal direction="up" className="mx-auto flex w-full max-w-[1100px] flex-col items-center text-center">
           {/* badge */}
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-white py-1.5 pl-2 pr-4 shadow-[0_8px_20px_-10px_rgba(14,58,93,0.35)] sm:py-2 sm:pr-5">
-            <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gold/15 sm:h-7 sm:w-7">
-              <span className="absolute inset-0 rounded-full bg-gold/25 motion-safe:animate-ping" />
-              <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
-            </span>
-            <span className="text-[12px] font-semibold uppercase leading-none tracking-[0.16em] text-[#0e3a5d] sm:text-[13px] sm:tracking-[0.18em]">
-              Featured Products
-            </span>
-          </span>
+                   <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#1b3f8b] shadow-sm backdrop-blur sm:px-4 sm:py-2 sm:text-[13px]">
+                <FlaskConical className="h-4 w-4 text-[#c8921f]" />
+               Featured Products
+              </span>
+              <span className="hidden h-px w-24 bg-brand-700 sm:block" />
+            </div>
 
           {/* exactly two lines: each line never wraps, font scales with the viewport */}
           <h2

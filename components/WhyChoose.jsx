@@ -18,9 +18,9 @@ const PRODUCT_IMAGE = "/rutile-grade-titanium-dioxide_gc.png";
 
 const PRODUCT_BOX = [640, 561.6, 620, 325]; // top raised 8% (520 -> 561.6)
 
-const H = 840;
+const H = 776; // was 840
 
-const FAN_SCALE = 0.88;
+const FAN_SCALE = 0.8;
 
 const W = 1672;
 const MID = 984; // symmetry axis of the card fan
@@ -397,7 +397,7 @@ export default function WhyChoose() {
             <path d="M0,102 C85,92 165,52 222,0" fill="none" stroke="url(#bg-gold)" strokeWidth={5} strokeLinecap="round" />
 
             {/* factory silhouette (scaled down, sits on the bottom-left wave) */}
-            <g transform={`translate(30 ${857 - DY}) scale(0.62) translate(-30 -857)`}>
+            <g transform={`translate(30 ${857 - DY}) scale(0.5) translate(-30 -857)`}>
               <g fill="url(#bg-fade)">
                 <rect x="38" y="782" width="10" height="75" rx="3" />
                 <rect x="64" y="728" width="14" height="130" rx="6" />
@@ -475,10 +475,10 @@ export default function WhyChoose() {
             style={{
               position: "absolute",
               left: px(58),
-              top: py(143.5),
+              top: py(124),
               margin: 0,
-              fontSize: cq(68),
-              lineHeight: cq(69),
+              fontSize: cq(64),
+              lineHeight: cq(65),
               fontWeight: 700,
               letterSpacing: "-0.035em",
               color: NAVY,
@@ -510,7 +510,7 @@ export default function WhyChoose() {
 
           <div
             style={{
-              ...box(60, 449, 168, 5),
+              ...box(60, 410, 168, 5),
               borderRadius: 999,
               background: "linear-gradient(90deg,#c8921f 0%,#e6b13d 55%,rgba(230,177,61,0) 100%)",
             }}
@@ -520,11 +520,11 @@ export default function WhyChoose() {
             style={{
               position: "absolute",
               left: px(60),
-              top: py(521.5),
+              top: py(479.5),
               transform: "translateY(-50%)",
               margin: 0,
               fontSize: cq(18),
-              lineHeight: cq(28.5),
+              lineHeight: cq(27),
               color: BODY,
               whiteSpace: "nowrap",
             }}
@@ -539,7 +539,7 @@ export default function WhyChoose() {
           <Link
             href="/products"
             style={{
-              ...box(52, 602, 297, 59),
+              ...box(52, 548, 297, 59),
               display: "flex",
               alignItems: "center",
               borderRadius: 999,
@@ -728,7 +728,7 @@ export default function WhyChoose() {
         </motion.div>
       </div>
 
-      <div className="px-5 pb-10 pt-8 sm:px-8 lg:hidden">
+      <div className="px-5 pb-6 pt-6 sm:px-8 lg:hidden">
         <div className="mx-auto max-w-[640px]">
           <div className="mx-auto flex w-fit items-center gap-3 rounded-full border-2 border-[#d9a93f] bg-white px-5 py-2.5 shadow-[0_6px_22px_rgba(30,80,180,0.12)]">
             <FlaskConical className="h-5 w-5 shrink-0 text-[#d9a21f]" strokeWidth={1.9} />
@@ -738,7 +738,7 @@ export default function WhyChoose() {
           </div>
 
           <h2
-            className={`${playfair.className} mt-6 text-[42px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[54px]`}
+            className={`${playfair.className} mt-4 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[46px]`}
             style={{ color: NAVY }}
           >
             Your Trusted
@@ -762,17 +762,17 @@ export default function WhyChoose() {
           </h2>
 
           <div
-            className="mt-5 h-[5px] w-40 rounded-full"
+            className="mt-3 h-[5px] w-40 rounded-full"
             style={{ background: "linear-gradient(90deg,#c8921f,#e6b13d 55%,rgba(230,177,61,0))" }}
           />
 
-          <p className="mt-5 max-w-[360px] text-[16px] leading-[1.55] text-[#4f5f7c]">
+          <p className="mt-3 max-w-[360px] text-[15px] leading-[1.5] text-[#4f5f7c]">
             Titanium dioxide, pigments, carbon black and industrial chemicals from a New Delhi manufacturer.
           </p>
 
           <Link
             href="/products"
-            className="mt-6 inline-flex items-center gap-6 rounded-full border border-white/20 py-[6px] pl-6 pr-[6px] text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(10,50,130,0.35)]"
+            className="mt-4 inline-flex items-center gap-5 rounded-full border border-white/20 py-[6px] pl-6 pr-[6px] text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(10,50,130,0.35)]"
             style={{ background: "linear-gradient(90deg,#0d3f9c,#0a2c70)" }}
           >
             Explore Our Products
@@ -784,13 +784,13 @@ export default function WhyChoose() {
             </span>
           </Link>
 
-          <div className="mt-8 flex flex-col gap-2.5">
+          <div className="mt-6 flex flex-col gap-2">
             {features.map((f) => {
               const retail = f.active;
               return (
                 <div
                   key={f.key}
-                  className="flex items-center gap-4 rounded-[26px] border p-3.5"
+                  className="flex items-center gap-3.5 rounded-[26px] border p-3"
                   style={
                     retail
                       ? {
@@ -807,7 +807,7 @@ export default function WhyChoose() {
                         }
                   }
                 >
-                  <div className="h-12 w-12 shrink-0" style={{ color: retail ? "#e0a526" : BLUE }}>
+                  <div className="h-10 w-10 shrink-0" style={{ color: retail ? "#e0a526" : BLUE }}>
                     <FeatureIcon k={f.key} />
                   </div>
                   <div className="min-w-0">
@@ -823,8 +823,8 @@ export default function WhyChoose() {
           </div>
 
           {/* dome + your product image */}
-          <div className="relative mt-6">
-            <svg viewBox="540 440 830 440" className="h-auto w-full" aria-hidden>
+          <div className="relative mt-3">
+            <svg viewBox="540 466 830 414" className="h-auto w-full" aria-hidden>
               <SceneBase p="m" />
             </svg>
             <img
@@ -836,9 +836,9 @@ export default function WhyChoose() {
               className="absolute object-contain object-bottom"
               style={{
                 left: `${((PRODUCT_BOX[0] - 540) / 830) * 100}%`,
-                top: `${((PRODUCT_BOX[1] - 440) / 440) * 100}%`,
+                top: `${((PRODUCT_BOX[1] - 466) / 414) * 100}%`,
                 width: `${(PRODUCT_BOX[2] / 830) * 100}%`,
-                height: `${(PRODUCT_BOX[3] / 440) * 100}%`,
+                height: `${(PRODUCT_BOX[3] / 414) * 100}%`,
               }}
             />
           </div>
