@@ -211,8 +211,8 @@ const bez3 = (a, b, c, d, u) => {
 };
 
 export default function VideoReveal({
-  videoSrc = "/Titanium_dioxide_powder_pouring_d264ca45.mp4",
-  poster = "/vdo_.webp",
+  videoSrc = "",
+  poster = "/vdo_poster_new.png",
   scrollDistanceVh = 300,
   holdVh = 150,
   className = "",
