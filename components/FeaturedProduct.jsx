@@ -225,7 +225,7 @@ export default function FeaturedProduct() {
           >
             <span className="block whitespace-nowrap">Premium Titanium Dioxide Grades</span>
             <span
-              className="block whitespace-nowrap italic text-brand-700"
+              className="block whitespace-nowrap italic text-gold"
               style={{ fontWeight: 600, fontSize: "1.08em" }}
             >
               for Every Need

@@ -12,7 +12,6 @@ import {
   Shirt,
 } from "lucide-react";
 
-
 const INDUSTRIES = [
   {
     no: "01",
@@ -108,37 +107,37 @@ function IndustryCard({ item, index }) {
         />
       )}
 
-      {/* blue bottom bar with rising curve */}
+      {/* gold bottom bar with rising curve */}
       <svg
         aria-hidden
         viewBox="0 0 436 110"
         preserveAspectRatio="none"
         className="absolute inset-x-0 bottom-0 z-[2] h-[110px] w-full"
       >
-       <defs>
-  <linearGradient id={`bar-${item.no}`} x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stopColor="#e9c25a" />
-    <stop offset="0.5" stopColor="#d4a22a" />
-    <stop offset="1" stopColor="#f0d27e" />
-  </linearGradient>
-</defs>
-<path
-  d="M0 58 H125 C175 58 197 42 215 16 C224 3 235 -2 247 -6 C247 40 255 85 285 110 H0 Z"
-  fill={`url(#bar-${item.no})`}
-/>
+        <defs>
+          <linearGradient id={`bar-${item.no}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#e6c75a" />
+            <stop offset="0.5" stopColor="#d4af37" />
+            <stop offset="1" stopColor="#f2e08f" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 58 H125 C175 58 197 42 215 16 C224 3 235 -2 247 -6 C247 40 255 85 285 110 H0 Z"
+          fill={`url(#bar-${item.no})`}
+        />
       </svg>
 
       {/* text column */}
       <div className="relative z-[3] w-[62%] px-7 pt-6">
-      <div className="flex flex-row items-center gap-3">
-  <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#2269dc] to-[#0a3a96] text-white shadow-[0_10px_22px_-8px_rgba(10,58,150,0.7)]">
-    <Icon className="h-[34px] w-[34px]" strokeWidth={1.8} />
-  </span>
+        <div className="flex flex-row items-center gap-3">
+          <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#2269dc] to-[#0a3a96] text-white shadow-[0_10px_22px_-8px_rgba(10,58,150,0.7)]">
+            <Icon className="h-[34px] w-[34px]" strokeWidth={1.8} />
+          </span>
 
-  <span className="inline-flex whitespace-nowrap rounded-full bg-[#cfe0f7] px-4 py-1.5 text-[13.5px] font-semibold text-[#123a80]">
-    {item.chip}
-  </span>
-</div>
+          <span className="inline-flex whitespace-nowrap rounded-full bg-[#cfe0f7] px-4 py-1.5 text-[13.5px] font-semibold text-[#123a80]">
+            {item.chip}
+          </span>
+        </div>
 
         <h3 className="mt-3.5 whitespace-nowrap text-[26px] font-extrabold leading-tight tracking-tight text-[#0b1f4d]">
           {item.title}
@@ -146,7 +145,6 @@ function IndustryCard({ item, index }) {
         <p className="mt-1.5 max-w-[240px] text-[14.5px] font-medium leading-[1.35] text-[#33405a]">
           {item.desc}
         </p>
-
       </div>
 
       {/* number */}
@@ -156,14 +154,14 @@ function IndustryCard({ item, index }) {
 
       {/* explore link */}
       <a
-  href={item.href}
-  className="absolute bottom-0 left-0 z-[4] flex h-[52px] items-center gap-5 pl-7 text-[16px] font-semibold text-[#14161c]"
->
-  Explore Products
-  <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#14161c] text-white transition-transform group-hover:translate-x-1">
-    <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.4} />
-  </span>
-</a>
+        href={item.href}
+        className="absolute bottom-0 left-0 z-[4] flex h-[52px] items-center gap-5 pl-7 text-[16px] font-semibold text-[#14161c]"
+      >
+        Explore Products
+        <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#14161c] text-white transition-transform group-hover:translate-x-1">
+          <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.4} />
+        </span>
+      </a>
     </motion.article>
   );
 }
@@ -188,9 +186,9 @@ export default function Industries() {
       >
         <defs>
           <linearGradient id="ind-gold" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#e9c25a" stopOpacity="0" />
-            <stop offset="0.4" stopColor="#d4a22a" />
-            <stop offset="1" stopColor="#f0d27e" />
+            <stop offset="0" stopColor="#e6c75a" stopOpacity="0" />
+            <stop offset="0.4" stopColor="#d4af37" />
+            <stop offset="1" stopColor="#f2e08f" />
           </linearGradient>
           <linearGradient id="ind-blue" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#0a3f9e" stopOpacity="0" />
@@ -217,17 +215,17 @@ export default function Industries() {
           className="mx-auto max-w-[900px] text-center"
         >
           <div className="flex items-center justify-center gap-4">
-            <span className="hidden h-[2px] w-14 bg-gradient-to-r from-transparent to-[#d4a22a] sm:block" />
+            <span className="hidden h-[2px] w-14 bg-gradient-to-r from-transparent to-[#d4af37] sm:block" />
             <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#b9cdea] bg-[#dfeafb] px-5 py-2.5 text-[18px] font-bold text-[#0b1f4d] shadow-[0_6px_16px_-8px_rgba(30,80,180,0.5)] sm:px-6 sm:text-[20px]">
               <FlaskConical className="h-[22px] w-[22px]" strokeWidth={1.8} />
               Industries We Serve
             </span>
-            <span className="hidden h-[2px] w-14 bg-gradient-to-l from-transparent to-[#d4a22a] sm:block" />
+            <span className="hidden h-[2px] w-14 bg-gradient-to-l from-transparent to-[#d4af37] sm:block" />
           </div>
 
           <h2 className="mt-7 text-balance text-[34px] font-extrabold leading-[1.1] tracking-tight text-[#0b1f5c] sm:text-[52px] lg:text-[clamp(44px,4.4vw,68px)]">
             Trusted Colour &amp;{" "}
-            <span className="bg-gradient-to-b from-[#f0cf70] via-[#c8921f] to-[#e2b847] bg-clip-text text-transparent [filter:drop-shadow(0_2px_1px_rgba(120,80,0,0.25))]">
+            <span className="bg-gradient-to-b from-[#f2e08f] via-[#d4af37] to-[#e6c75a] bg-clip-text text-transparent [filter:drop-shadow(0_2px_1px_rgba(110,90,10,0.25))]">
               Chemical Supply
             </span>
           </h2>
@@ -250,7 +248,7 @@ export default function Industries() {
           <span className="hidden h-[3px] w-[130px] bg-gradient-to-r from-transparent to-[#1d4ed8] sm:block" />
           <a
             href="#products"
-            className="group inline-flex items-center gap-6 rounded-full border border-[#e6c566] bg-gradient-to-b from-[#f3d57f] via-[#dcae36] to-[#e9c460] py-2 pl-10 pr-2.5 text-[20px] font-extrabold text-[#14161c] shadow-[0_14px_30px_-10px_rgba(170,120,10,0.55),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:brightness-105 sm:text-[26px]"
+            className="group inline-flex items-center gap-6 rounded-full border border-[#e3c964] bg-gradient-to-b from-[#f5e49a] via-[#d4af37] to-[#e6c75a] py-2 pl-10 pr-2.5 text-[20px] font-extrabold text-[#14161c] shadow-[0_14px_30px_-10px_rgba(150,125,20,0.5),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:brightness-105 sm:text-[26px]"
           >
             Browse All Products
             <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white text-[#14161c] shadow-md transition-transform group-hover:translate-x-1">

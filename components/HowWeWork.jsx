@@ -13,8 +13,8 @@ function ClipboardIcon() {
           <stop offset="1" stopColor="#123f9c" />
         </linearGradient>
         <linearGradient id="cb-pencil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffc247" />
-          <stop offset="1" stopColor="#f08a00" />
+          <stop offset="0" stopColor="#f2e08f" />
+          <stop offset="1" stopColor="#b8932a" />
         </linearGradient>
       </defs>
       <rect x="18" y="16" width="70" height="92" rx="10" fill="url(#cb-board)" />
@@ -25,7 +25,7 @@ function ClipboardIcon() {
         <g key={y}>
           <path
             d={`M32 ${y} l4 4 l8 -9`}
-            stroke="#f5a000"
+            stroke="#c9a227"
             strokeWidth="3.5"
             fill="none"
             strokeLinecap="round"
@@ -82,8 +82,8 @@ function ChatIcon() {
           <stop offset="1" stopColor="#0b3bb0" />
         </linearGradient>
         <linearGradient id="ch-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffc247" />
-          <stop offset="1" stopColor="#f08a00" />
+          <stop offset="0" stopColor="#f2e08f" />
+          <stop offset="1" stopColor="#b8932a" />
         </linearGradient>
       </defs>
       <path
@@ -106,12 +106,12 @@ function BoxIcon() {
     <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="bx-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6b64c" />
-          <stop offset="1" stopColor="#d9881c" />
+          <stop offset="0" stopColor="#e6c75a" />
+          <stop offset="1" stopColor="#b8932a" />
         </linearGradient>
         <linearGradient id="bx-side" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e9a233" />
-          <stop offset="1" stopColor="#c47713" />
+          <stop offset="0" stopColor="#d9bb4a" />
+          <stop offset="1" stopColor="#a8851f" />
         </linearGradient>
       </defs>
       <path d="M10 44 L38 24 L62 36 L36 56 Z" fill="#f0d8a8" />
@@ -142,7 +142,7 @@ function TruckIcon() {
           <stop offset="1" stopColor="#0b3bb0" />
         </linearGradient>
       </defs>
-      <g stroke="#ffb531" strokeWidth="4" strokeLinecap="round">
+      <g stroke="#d4af37" strokeWidth="4" strokeLinecap="round">
         <path d="M6 44 h24" />
         <path d="M14 56 h22" />
         <path d="M4 68 h26" />
@@ -193,7 +193,7 @@ const steps = [
 ];
 
 const HEX = "polygon(50% 0%, 100% 14%, 100% 84%, 50% 100%, 0% 84%, 0% 14%)";
-const GOLD = "#f5a623";
+const GOLD = "#d4af37";
 
 /* Dotted arc that sweeps over each card, with a dot at either end */
 function Arc() {
@@ -231,8 +231,8 @@ function Connector() {
             <stop offset="1" stopColor="#12408f" />
           </linearGradient>
           <linearGradient id="rb-orange" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#ff9a3c" />
-            <stop offset="1" stopColor="#ffbf4a" />
+            <stop offset="0" stopColor="#d4af37" />
+            <stop offset="1" stopColor="#f2e08f" />
           </linearGradient>
         </defs>
         <path d="M0 8 Q46 -6 92 8 L92 34 Q46 64 0 34 Z" fill="url(#rb-orange)" />
@@ -253,7 +253,7 @@ function NumberBadge({ n }) {
         {/* soft gold glow behind the badge */}
         <span
           aria-hidden="true"
-          className="absolute -inset-1 -z-10 rounded-full bg-[radial-gradient(circle,rgba(245,166,35,0.45),transparent_70%)]"
+          className="absolute -inset-1 -z-10 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.45),transparent_70%)]"
         />
         <span
           className="flex h-[50px] w-[50px] items-center justify-center rounded-full border-[3px] text-[20px] font-extrabold tracking-wide text-white shadow-[inset_0_2px_4px_rgba(255,255,255,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-105"
@@ -290,7 +290,7 @@ function IconMedallion({ Art }) {
       {/* little gold sparkle dot */}
       <span
         aria-hidden="true"
-        className="absolute right-[6px] top-[10px] h-[9px] w-[9px] rounded-full shadow-[0_0_0_3px_rgba(245,166,35,0.25)]"
+        className="absolute right-[6px] top-[10px] h-[9px] w-[9px] rounded-full shadow-[0_0_0_3px_rgba(212,175,55,0.25)]"
         style={{ backgroundColor: GOLD }}
       />
       <div className="relative h-[70px] w-[78px] drop-shadow-[0_6px_6px_rgba(20,60,140,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-110">
@@ -323,7 +323,7 @@ function Step({ step, index }) {
           style={{
             clipPath: HEX,
             backgroundImage:
-              "linear-gradient(170deg,#8fb2e8 0%,#dbe6f7 45%,#f7c76b 100%)",
+              "linear-gradient(170deg,#8fb2e8 0%,#dbe6f7 45%,#e6c75a 100%)",
           }}
         >
           <div
@@ -405,8 +405,8 @@ export default function HowWeWork() {
       >
         <defs>
           <linearGradient id="tl-o" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#f5a623" />
-            <stop offset="1" stopColor="#ffd66b" />
+            <stop offset="0" stopColor="#d4af37" />
+            <stop offset="1" stopColor="#f2e08f" />
           </linearGradient>
           <linearGradient id="tl-b" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#dbe9fb" />
@@ -429,7 +429,7 @@ export default function HowWeWork() {
           </linearGradient>
         </defs>
         <path d="M0 120 V30 C80 40 150 70 230 120 Z" fill="url(#bl-b)" />
-        <path d="M0 24 C90 20 160 50 240 100" fill="none" stroke="#f5a623" strokeWidth="5" />
+        <path d="M0 24 C90 20 160 50 240 100" fill="none" stroke="#d4af37" strokeWidth="5" />
       </svg>
 
       <svg
@@ -443,8 +443,8 @@ export default function HowWeWork() {
             <stop offset="1" stopColor="#5aa0f2" />
           </linearGradient>
           <linearGradient id="br-o" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#ffd66b" />
-            <stop offset="1" stopColor="#f5a623" />
+            <stop offset="0" stopColor="#f2e08f" />
+            <stop offset="1" stopColor="#d4af37" />
           </linearGradient>
         </defs>
         <path d="M400 120 V40 C330 40 260 70 190 120 Z" fill="url(#br-b)" />
@@ -454,8 +454,8 @@ export default function HowWeWork() {
       <div className="relative w-full px-4 pb-24 pt-10 sm:px-6 sm:pt-10 lg:px-5 lg:pb-28 2xl:px-8">
         {/* ---------- heading ---------- */}
         <div className="mx-auto max-w-full text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#f5a623] bg-white px-5 py-2 text-[15px] font-semibold text-[#0a2a6b] shadow-sm">
-            <Layers className="h-5 w-5 text-[#f5a623]" strokeWidth={2.2} />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#d4af37] bg-white px-5 py-2 text-[15px] font-semibold text-[#0a2a6b] shadow-sm">
+            <Layers className="h-5 w-5 text-[#d4af37]" strokeWidth={2.2} />
             How We Work
           </span>
 
@@ -463,7 +463,7 @@ export default function HowWeWork() {
             A Simple Process,
             <span className="relative mt-1 block">
               <em className="font-bold italic">
-                <span className="text-[#f5a623]">From </span>
+                <span className="text-[#d4af37]">From </span>
                 <span className="text-[#0a2a6b]">Enquiry to Delivery</span>
               </em>
             </span>
@@ -494,7 +494,7 @@ export default function HowWeWork() {
             className="group inline-flex w-full items-center justify-between gap-10 rounded-full bg-[linear-gradient(90deg,#0a2a6b,#123f9c)] py-2 pl-12 pr-2 text-[20px] font-semibold text-white transition hover:brightness-110 sm:w-auto"
           >
             Start Your Enquiry
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(160deg,#ffc247,#f5a000)] text-white transition group-hover:translate-x-0.5">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(160deg,#f2e08f,#c9a227)] text-white transition group-hover:translate-x-0.5">
               <ArrowRight className="h-6 w-6" strokeWidth={2.6} />
             </span>
           </Link>

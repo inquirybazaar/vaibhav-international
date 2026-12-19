@@ -210,47 +210,7 @@ function Dash({ x, y, w = 52 }) {
   );
 }
 
-/* ---------- molecule (top right) ---------- */
-function MoleculeSvg() {
-  const spheres = [
-    [1407, 97, 24],
-    [1495, 130, 26],
-    [1546, 58, 40],
-    [1636, 20, 30],
-    [1650, 128, 40],
-    [1550, 225, 38],
-  ];
-  const sticks = [
-    [[1407, 97], [1495, 130]],
-    [[1495, 130], [1546, 58]],
-    [[1546, 58], [1636, 20]],
-    [[1546, 58], [1650, 128]],
-    [[1650, 128], [1550, 225]],
-  ];
-  return (
-    <svg viewBox="1370 0 302 270" width="100%" height="100%" aria-hidden>
-      <defs>
-        <radialGradient id="why-mol" cx="35%" cy="30%" r="70%">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.45" stopColor="#c3d8f5" />
-          <stop offset="1" stopColor="#7fa6de" />
-        </radialGradient>
-      </defs>
-      {sticks.map(([a, b], i) => (
-        <g key={i}>
-          <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#aebfd7" strokeWidth={9} strokeLinecap="round" />
-          <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#dbe6f4" strokeWidth={3} strokeLinecap="round" />
-        </g>
-      ))}
-      {spheres.map(([x, y, r], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r={r} fill="url(#why-mol)" stroke="#9db9e0" strokeWidth={1.2} />
-          <ellipse cx={x - r * 0.3} cy={y - r * 0.38} rx={r * 0.42} ry={r * 0.26} fill="#fff" opacity={0.7} />
-        </g>
-      ))}
-    </svg>
-  );
-}
+
 
 /* ---------- dome + podium (the product image sits on top of this) ---------- */
 function SceneBase({ p }) {
@@ -426,15 +386,7 @@ export default function WhyChoose() {
             </g>
           </svg>
 
-          {/* molecule, top right */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            style={box(1370, 0, 302, 270)}
-            className="pointer-events-none"
-          >
-            <MoleculeSvg />
-          </motion.div>
+      
 
           {/* ---------- header pill ---------- */}
           <div style={{ ...box(500, 54, 78, 2), background: "linear-gradient(90deg,transparent,#d9a93f)" }} />
